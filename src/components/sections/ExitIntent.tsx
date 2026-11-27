@@ -68,7 +68,7 @@ export function ExitIntent() {
                 <ul className="mt-7 space-y-3">
                   {["Free consultation & project plan", "Reply within 24 hours", "NDA available on request", "AI-first, global-standard delivery"].map((t) => (
                     <li key={t} className="flex items-center gap-3 text-sm">
-                      <span className="grid h-6 w-6 place-items-center rounded-full bg-cyan-electric text-ink-950">
+                      <span className="grid h-6 w-6 place-items-center rounded-full bg-cyan-electric text-white">
                         <Check className="h-3.5 w-3.5" strokeWidth={3} />
                       </span>
                       {t}

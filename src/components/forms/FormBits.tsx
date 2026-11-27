@@ -178,7 +178,7 @@ export function SubmitButton({ loading, children, className }: { loading: boolea
       type="submit"
       disabled={loading}
       className={cn(
-        "group relative inline-flex w-full items-center justify-center gap-2 overflow-hidden rounded-xl bg-gradient-to-r from-cyan-electric to-aqua px-6 py-3.5 text-sm font-bold text-ink-950 shadow-[0_10px_40px_-10px_rgba(34,225,255,0.7)] transition hover:-translate-y-0.5 disabled:opacity-70",
+        "group relative inline-flex w-full items-center justify-center gap-2 overflow-hidden rounded-xl bg-gradient-to-r from-cyan-electric to-aqua px-6 py-3.5 text-sm font-bold text-white shadow-[0_10px_40px_-10px_rgba(229,36,47,0.7)] transition hover:-translate-y-0.5 disabled:opacity-70",
         className,
       )}
     >
@@ -208,7 +208,7 @@ export function SuccessState({ title, text, onReset }: { title: string; text: st
           initial={{ scale: 0 }}
           animate={{ scale: 1 }}
           transition={{ type: "spring", stiffness: 260, damping: 14, delay: 0.1 }}
-          className="relative grid h-16 w-16 place-items-center rounded-full bg-gradient-to-br from-cyan-electric to-aqua text-ink-950 shadow-[0_0_40px_rgba(34,225,255,0.6)]"
+          className="relative grid h-16 w-16 place-items-center rounded-full bg-gradient-to-br from-cyan-electric to-aqua text-white shadow-[0_0_40px_rgba(229,36,47,0.6)]"
         >
           <Check className="h-8 w-8" strokeWidth={3} />
         </motion.span>

@@ -122,7 +122,7 @@ export function SpotlightCard({
       onMouseLeave={onLeave}
       style={{ rotateX: rx, rotateY: ry, transformPerspective: 900 }}
       className={cn(
-        "group/spot glass relative overflow-hidden rounded-2xl transition-[border-color,box-shadow] duration-300 hover:border-cyan-electric/40 hover:shadow-[0_20px_60px_-20px_rgba(34,225,255,0.35)]",
+        "group/spot glass relative overflow-hidden rounded-2xl transition-[border-color,box-shadow] duration-300 hover:border-cyan-electric/40 hover:shadow-[0_20px_60px_-20px_rgba(229,36,47,0.35)]",
         className,
       )}
     >
@@ -131,7 +131,7 @@ export function SpotlightCard({
         className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover/spot:opacity-100"
         style={{
           background:
-            "radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(34,225,255,0.16), transparent 45%)",
+            "radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(229,36,47,0.16), transparent 45%)",
         }}
       />
       <div className="relative h-full">{children}</div>
@@ -172,7 +172,7 @@ export function SectionHeading({
     <Reveal className={cn(align === "center" ? "mx-auto text-center" : "", "max-w-3xl", className)}>
       {eyebrow && (
         <span className="eyebrow">
-          <span className="h-1.5 w-1.5 rounded-full bg-cyan-electric shadow-[0_0_10px_#22e1ff]" />
+          <span className="h-1.5 w-1.5 rounded-full bg-cyan-electric shadow-[0_0_10px_#e5242f]" />
           {eyebrow}
         </span>
       )}

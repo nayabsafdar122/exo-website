@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { ArrowUpRight, BrainCircuit, Check, Clock, Code2, Compass, Mail, PenTool, Target, TrendingUp, Users } from "lucide-react";
+import Image from "next/image";
+import { ArrowUpRight, BrainCircuit, Check, Clock, Compass, Gauge, Mail, Target, TrendingUp, Users } from "lucide-react";
 import { Counter, Reveal, SectionHeading, SpotlightCard, Stagger, StaggerItem } from "@/components/effects/Reveal";
 import { Marquee } from "@/components/effects/Marquee";
 import { ButtonLink } from "@/components/ui/Button";
@@ -15,8 +16,8 @@ export function TechLogoWall() {
   const Tile = ({ t, k }: { t: string; k: number }) => (
     <span className="flex h-16 min-w-[170px] items-center justify-center gap-3 rounded-xl border border-white/10 bg-white/[0.04] px-6 text-[15px] font-semibold whitespace-nowrap text-white/80 transition hover:border-cyan-electric/50 hover:bg-cyan-electric/10 hover:text-white">
       <span
-        className="grid h-8 w-8 place-items-center rounded-lg font-display text-xs font-bold text-ink-950"
-        style={{ background: ["#22e1ff", "#14b8c4", "#7eeaff", "#5eead4"][k % 4] }}
+        className="grid h-8 w-8 place-items-center rounded-lg font-display text-xs font-bold text-white"
+        style={{ background: ["#e5242f", "#b3121d", "#ff6b74", "#ff8a80"][k % 4] }}
       >
         {t.replace(/[^A-Za-z]/g, "").slice(0, 2).toUpperCase()}
       </span>
@@ -41,12 +42,7 @@ export function TechLogoWall() {
   );
 }
 
-/* ───────── About with "photo" collage ───────── */
-const collage = [
-  { Icon: BrainCircuit, label: "AI Lab", sub: "Research & models", cls: "row-span-2 from-cyan-electric/35 via-ink-800 to-ink-900" },
-  { Icon: Code2, label: "Engineering", sub: "Web & mobile", cls: "from-aqua/35 via-ink-800 to-ink-900" },
-  { Icon: PenTool, label: "Design Studio", sub: "UI/UX & brand", cls: "from-cyan-soft/30 via-ink-800 to-ink-900" },
-];
+/* ───────── About with team photo collage ───────── */
 
 export function AboutCollage() {
   const points = [
@@ -59,17 +55,15 @@ export function AboutCollage() {
   return (
     <section className="container-x grid items-center gap-14 py-20 lg:grid-cols-2">
       <Reveal>
-        <div className="grid h-[460px] grid-cols-2 grid-rows-2 gap-4">
-          {collage.map(({ Icon: I, label, sub, cls }) => (
-            <div key={label} className={`group relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br ${cls}`}>
-              <div className="grid-bg absolute inset-0 opacity-50 transition duration-700 group-hover:scale-110" />
-              <div className="absolute -right-10 -bottom-10 h-40 w-40 rounded-full border border-cyan-electric/30 transition duration-700 group-hover:scale-125" />
-              <div className="absolute -right-2 -bottom-2 h-24 w-24 rounded-full border border-cyan-electric/40 transition duration-700 group-hover:scale-125" />
-              <I className="absolute top-6 left-6 h-10 w-10 text-cyan-electric transition duration-500 group-hover:scale-110" />
-              <div className="absolute bottom-6 left-6">
-                <p className="font-display text-xl font-bold">{label}</p>
-                <p className="text-sm text-mist">{sub}</p>
-              </div>
+        <div className="grid h-[520px] grid-cols-2 grid-rows-[1.15fr_1fr] gap-4">
+          {[
+            { src: "/team/team.jpg", alt: "The Exor-Innovation team", cls: "col-span-2", pos: "object-[center_20%]" },
+            { src: "/team/ceo.jpg", alt: "EXO CEO", cls: "", pos: "object-top" },
+            { src: "/team/cofounder.jpg", alt: "EXO Co-Founder", cls: "", pos: "object-top" },
+          ].map((im) => (
+            <div key={im.src} className={`group relative overflow-hidden rounded-2xl border border-white/10 ${im.cls}`}>
+              <Image src={im.src} alt={im.alt} fill sizes="(min-width: 1024px) 40vw, 90vw" className={`object-cover ${im.pos} transition duration-700 group-hover:scale-105`} />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-80" />
             </div>
           ))}
         </div>
@@ -86,7 +80,7 @@ export function AboutCollage() {
           {points.map((p) => (
             <StaggerItem key={p}>
               <div className="flex items-center gap-3">
-                <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-cyan-electric text-ink-950">
+                <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-cyan-electric text-white">
                   <Check className="h-3.5 w-3.5" strokeWidth={3} />
                 </span>
                 <span className="text-white/90">{p}</span>
@@ -108,28 +102,48 @@ export function ServiceColumns() {
   return (
     <section className="container-x py-20">
       <SectionHeading eyebrow="Our services" title="End-to-end software" highlight="development services" />
-      <Stagger className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+      <Stagger className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
         {services.map((s, i) => (
-          <StaggerItem key={s.slug} className={i % 3 === 1 ? "lg:translate-y-10" : ""}>
+          <StaggerItem key={s.slug} className={i % 2 === 1 ? "lg:translate-y-8" : ""}>
             <Link
               href={`/services/${s.slug}`}
-              className="group relative flex h-full min-h-[380px] flex-col overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-b from-ink-800/80 to-ink-950/80 p-8 transition duration-500 hover:-translate-y-2 hover:border-cyan-electric/50 hover:shadow-[0_30px_80px_-30px_rgba(34,225,255,0.5)]"
+              className="group relative flex h-full min-h-[380px] flex-col overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-b from-ink-800/80 to-ink-950/80 p-8 transition duration-500 hover:-translate-y-2 hover:border-cyan-electric/50 hover:shadow-[0_30px_80px_-30px_rgba(229,36,47,0.5)]"
             >
               <div className="absolute inset-x-0 bottom-0 h-0 bg-gradient-to-t from-cyan-electric/25 to-transparent transition-all duration-700 group-hover:h-full" />
               <div className="relative flex items-center justify-between">
-                <span className="grid h-14 w-14 place-items-center rounded-2xl border border-cyan-electric/30 bg-cyan-electric/10 text-cyan-electric transition duration-500 group-hover:rotate-6 group-hover:bg-cyan-electric group-hover:text-ink-950">
+                <span className="grid h-14 w-14 place-items-center rounded-2xl border border-cyan-electric/30 bg-cyan-electric/10 text-cyan-electric transition duration-500 group-hover:rotate-6 group-hover:bg-cyan-electric group-hover:text-white">
                   <Icon name={s.icon} className="h-7 w-7" />
                 </span>
-                <span className="font-display text-5xl font-bold text-transparent [-webkit-text-stroke:1px_rgba(126,234,255,0.35)]">0{i + 1}</span>
+                <span className="font-display text-5xl font-bold text-transparent [-webkit-text-stroke:1px_rgba(255,107,116,0.35)]">0{i + 1}</span>
               </div>
-              <h3 className="relative mt-8 font-display text-[1.7rem] leading-tight font-bold">{s.title}</h3>
-              <p className="relative mt-4 flex-1 leading-relaxed text-mist group-hover:text-white/85">{s.short}</p>
+              <h3 className="relative mt-8 font-display text-2xl leading-tight font-bold">{s.title}</h3>
+              <ul className="relative mt-4 space-y-1.5 text-sm text-mist">
+                {s.features.slice(0, 4).map((f) => (
+                  <li key={f.title} className="flex items-start gap-2"><span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-cyan-electric" />{f.title}</li>
+                ))}
+              </ul>
+              <div className="flex-1" />
               <span className="relative mt-8 inline-flex items-center gap-2 font-semibold text-cyan-electric">
                 View <ArrowUpRight className="h-4 w-4 transition group-hover:translate-x-1 group-hover:-translate-y-1" />
               </span>
             </Link>
           </StaggerItem>
         ))}
+        <StaggerItem className="lg:translate-y-8">
+          <Link
+            href="/quote"
+            className="group flex h-full min-h-[380px] flex-col justify-between rounded-3xl bg-gradient-to-br from-cyan-electric to-aqua p-8 text-white transition duration-500 hover:-translate-y-2"
+          >
+            <span className="font-display text-sm font-bold tracking-[0.2em] uppercase opacity-80">Need something custom?</span>
+            <div>
+              <h3 className="font-display text-3xl leading-tight font-bold">Let&apos;s build your idea together.</h3>
+              <p className="mt-3 text-white/85">Tell us what you need and get a free plan and estimate.</p>
+            </div>
+            <span className="inline-flex items-center gap-2 font-semibold">
+              Get a Quote <ArrowUpRight className="h-5 w-5 transition group-hover:translate-x-1 group-hover:-translate-y-1" />
+            </span>
+          </Link>
+        </StaggerItem>
       </Stagger>
       <Reveal className="mt-20 text-center">
         <ButtonLink href="/services" variant="outline">View All Services</ButtonLink>
@@ -152,7 +166,7 @@ export function WhyUs() {
         {items.map(({ Icon: I, title, text }) => (
           <StaggerItem key={title}>
             <SpotlightCard className="h-full p-8 text-center">
-              <span className="mx-auto grid h-20 w-20 place-items-center rounded-full bg-gradient-to-br from-cyan-electric to-aqua text-ink-950 shadow-[0_0_40px_-6px_rgba(34,225,255,0.7)]">
+              <span className="mx-auto grid h-20 w-20 place-items-center rounded-full bg-gradient-to-br from-cyan-electric to-aqua text-white shadow-[0_0_40px_-6px_rgba(229,36,47,0.7)]">
                 <I className="h-9 w-9" />
               </span>
               <h3 className="mt-6 font-display text-2xl font-bold">{title}</h3>
@@ -168,7 +182,7 @@ export function WhyUs() {
 /* ───────── Big stats band ───────── */
 export function BigStats() {
   const rows = [
-    { v: 6, s: "", label: "Service lines", text: "AI, web, mobile, fintech, automation and design under one roof" },
+    { v: 7, s: "", label: "Service lines", text: "AI, automation, software, mobile, data, cloud and marketing under one roof" },
     { v: 5, s: "", label: "Global markets", text: "Pakistan, UAE, USA, UK and Australia with overlapping hours" },
     { v: 24, s: "h", label: "Response target", text: "Every inquiry answered by a real person within a business day" },
     { v: 100, s: "%", label: "Responsive builds", text: "Every product designed for mobile, tablet and desktop" },
@@ -231,6 +245,54 @@ export function LeadSection() {
           <HeroLeadForm />
         </div>
       </div>
+    </section>
+  );
+}
+
+/* ───────── AI-enabled approach with team photo ───────── */
+export function AIApproach() {
+  return (
+    <section className="container-x grid items-center gap-14 py-20 lg:grid-cols-2">
+      <div>
+        <SectionHeading
+          align="left"
+          eyebrow="Our AI-enabled approach"
+          title="Leveraging AI to accelerate delivery and"
+          highlight="elevate product capabilities"
+        />
+        <Reveal delay={0.1}>
+          <div className="mt-7 space-y-5 text-mist">
+            <p>
+              <span className="font-semibold text-white">AI-assisted engineering.</span> Our developers use AI copilots, automated testing and
+              code review to ship faster without compromising quality — so you get to market sooner and spend less.
+            </p>
+            <p>
+              <span className="font-semibold text-white">AI built into your product.</span> From chatbots and agents to predictive analytics and
+              RAG search, we embed intelligence that gives your users a smarter experience and your team better decisions.
+            </p>
+          </div>
+        </Reveal>
+        <Reveal delay={0.2} className="mt-8 grid grid-cols-2 gap-4">
+          {[
+            { I: Gauge, t: "Faster delivery" },
+            { I: BrainCircuit, t: "Smarter products" },
+          ].map(({ I, t }) => (
+            <div key={t} className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.04] p-4">
+              <I className="h-6 w-6 text-cyan-electric" /> <span className="font-semibold">{t}</span>
+            </div>
+          ))}
+        </Reveal>
+      </div>
+      <Reveal delay={0.15}>
+        <div className="group relative aspect-[16/10] overflow-hidden rounded-3xl border border-white/10">
+          <Image src="/team/team.jpg" alt="The EXO team" fill sizes="(min-width: 1024px) 45vw, 90vw" className="object-cover object-top transition duration-700 group-hover:scale-105" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
+          <div className="absolute bottom-5 left-5 rounded-xl bg-black/60 px-4 py-3 backdrop-blur">
+            <p className="font-display font-bold">The EXO Team</p>
+            <p className="text-xs text-mist">Engineers · Designers · AI specialists</p>
+          </div>
+        </div>
+      </Reveal>
     </section>
   );
 }

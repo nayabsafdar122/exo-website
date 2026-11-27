@@ -58,14 +58,14 @@ export function IndustryTabs() {
                   animate={{ rotate: r % 2 ? 360 : -360 }}
                   transition={{ duration: 20 + r * 6, repeat: Infinity, ease: "linear" }}
                 >
-                  <span className="absolute -top-1 left-1/2 h-2 w-2 rounded-full bg-cyan-electric shadow-[0_0_12px_#22e1ff]" />
+                  <span className="absolute -top-1 left-1/2 h-2 w-2 rounded-full bg-cyan-electric shadow-[0_0_12px_#e5242f]" />
                 </motion.div>
               ))}
               <motion.div
                 initial={{ scale: 0.5, rotate: -20 }}
                 animate={{ scale: 1, rotate: 0 }}
                 transition={{ type: "spring", stiffness: 200, damping: 14 }}
-                className="relative grid h-24 w-24 place-items-center rounded-3xl bg-gradient-to-br from-cyan-electric to-aqua text-ink-950 shadow-[0_0_60px_rgba(34,225,255,0.5)]"
+                className="relative grid h-24 w-24 place-items-center rounded-3xl bg-gradient-to-br from-cyan-electric to-aqua text-white shadow-[0_0_60px_rgba(229,36,47,0.5)]"
               >
                 <Icon name={it.icon} className="h-11 w-11" />
               </motion.div>

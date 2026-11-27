@@ -20,7 +20,7 @@ export function PortfolioGrid() {
           <button
             key={c}
             onClick={() => setCat(c)}
-            className={cn("relative rounded-full px-5 py-2.5 text-sm font-semibold transition", cat === c ? "text-ink-950" : "text-mist hover:text-white")}
+            className={cn("relative rounded-full px-5 py-2.5 text-sm font-semibold transition", cat === c ? "text-white" : "text-mist hover:text-white")}
           >
             {cat === c && <motion.span layoutId="pf-cat" className="absolute inset-0 rounded-full bg-cyan-electric" />}
             <span className="relative">{c}</span>
@@ -44,7 +44,7 @@ export function PortfolioGrid() {
                 </div>
                 <div className="p-3 pt-6">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="rounded-full px-3 py-1 text-xs font-semibold text-ink-950" style={{ background: p.accent }}>{p.category}</span>
+                    <span className="rounded-full px-3 py-1 text-xs font-semibold text-white" style={{ background: p.accent }}>{p.category}</span>
                     <span className="text-xs text-mist">{p.industry}</span>
                     {p.sample && <SampleTag />}
                   </div>

@@ -127,7 +127,7 @@ export function MeetingScheduler() {
               className={cn(
                 "flex flex-col items-center rounded-xl border py-2.5 transition-all",
                 day === d.key
-                  ? "border-cyan-electric bg-cyan-electric text-ink-950 shadow-[0_0_24px_-6px_rgba(34,225,255,0.9)]"
+                  ? "border-cyan-electric bg-cyan-electric text-white shadow-[0_0_24px_-6px_rgba(229,36,47,0.9)]"
                   : "border-white/10 hover:border-cyan-electric/40",
               )}
             >

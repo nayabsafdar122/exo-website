@@ -1,8 +1,10 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, BrainCircuit, Cpu, Database, ScanEye, Sparkles } from "lucide-react";
 import { Counter, Reveal, SpotlightCard, Stagger, StaggerItem } from "@/components/effects/Reveal";
 import { Marquee } from "@/components/effects/Marquee";
 import { ParticleField } from "@/components/effects/ParticleField";
+import { BgVideo } from "@/components/effects/BgVideo";
 import { ButtonLink } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/icons";
 import { LogoMark } from "@/components/ui/Logo";
@@ -29,7 +31,7 @@ export function PageHero({
   return (
     <section className="relative -mt-[72px] overflow-hidden pt-[72px]">
       <div aria-hidden className="absolute inset-0">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(13,58,76,0.95),transparent_70%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(70,14,18,0.95),transparent_70%)]" />
         <div className="absolute -top-20 left-1/2 h-[400px] w-[800px] -translate-x-1/2 rounded-full bg-cyan-electric/15 blur-[120px]" />
         <ParticleField density={0.6} className="opacity-70" />
         <div className="grid-bg mask-fade-b absolute inset-0 opacity-50" />
@@ -38,7 +40,7 @@ export function PageHero({
       <div className="container-x relative py-24 text-center sm:py-32">
         <Reveal>
           <span className="eyebrow">
-            <span className="h-1.5 w-1.5 rounded-full bg-cyan-electric shadow-[0_0_10px_#22e1ff]" />
+            <span className="h-1.5 w-1.5 rounded-full bg-cyan-electric shadow-[0_0_10px_#e5242f]" />
             {eyebrow}
           </span>
         </Reveal>
@@ -63,7 +65,7 @@ export function StatsBar() {
   return (
     <div className="container-x relative z-10 -mt-8">
       <Reveal>
-        <div className="glass-strong grid grid-cols-2 divide-white/10 rounded-3xl p-2 shadow-[0_30px_80px_-30px_rgba(34,225,255,0.35)] md:grid-cols-4 md:divide-x">
+        <div className="glass-strong grid grid-cols-2 divide-white/10 rounded-3xl p-2 shadow-[0_30px_80px_-30px_rgba(229,36,47,0.35)] md:grid-cols-4 md:divide-x">
           {stats.map((s) => (
             <div key={s.label} className="px-6 py-6 text-center">
               <Counter to={s.value} suffix={s.suffix} className="font-display text-4xl font-bold text-gradient sm:text-5xl" />
@@ -111,7 +113,7 @@ export function ServicesGrid() {
           <SpotlightCard className="h-full">
             <Link href={`/services/${s.slug}`} className="flex h-full flex-col p-7">
               <div className="flex items-start justify-between">
-                <span className="grid h-14 w-14 place-items-center rounded-2xl border border-cyan-electric/30 bg-gradient-to-br from-cyan-electric/20 to-transparent text-cyan-electric shadow-[0_0_30px_-8px_rgba(34,225,255,0.6)] transition duration-500 group-hover/spot:scale-110 group-hover/spot:rotate-6">
+                <span className="grid h-14 w-14 place-items-center rounded-2xl border border-cyan-electric/30 bg-gradient-to-br from-cyan-electric/20 to-transparent text-cyan-electric shadow-[0_0_30px_-8px_rgba(229,36,47,0.6)] transition duration-500 group-hover/spot:scale-110 group-hover/spot:rotate-6">
                   <Icon name={s.icon} className="h-7 w-7" />
                 </span>
                 <span className="font-display text-sm font-bold text-white/20">0{i + 1}</span>
@@ -140,8 +142,10 @@ export function SmarterBand() {
   return (
     <section className="relative overflow-hidden py-28">
       <div aria-hidden className="absolute inset-0">
-        <div className="absolute inset-0 bg-ink-950/60" />
-        <div className="absolute -inset-x-20 top-1/2 h-[60%] -translate-y-1/2 -skew-y-6 bg-gradient-to-r from-aqua/25 via-cyan-electric/30 to-aqua/10" />
+        <BgVideo src="/videos/ai-chip.mp4" poster="/videos/ai-chip.jpg" />
+        <div className="absolute inset-0 bg-black/75" />
+        <div className="absolute inset-0 bg-gradient-to-r from-black via-black/70 to-black/30" />
+        <div className="absolute -inset-x-20 top-1/2 h-[60%] -translate-y-1/2 -skew-y-6 bg-gradient-to-r from-aqua/30 via-cyan-electric/25 to-transparent mix-blend-screen" />
         <div className="absolute -inset-x-20 top-1/2 h-[60%] -translate-y-1/2 -skew-y-6 border-y border-cyan-electric/40" />
         <div className="grid-bg absolute inset-0 opacity-40" />
       </div>
@@ -164,7 +168,7 @@ export function SmarterBand() {
           {cols.map(({ Icon: I, title, items }) => (
             <StaggerItem key={title}>
               <div className="glass-strong group h-full rounded-3xl p-7 transition duration-500 hover:-translate-y-2 hover:border-cyan-electric/50">
-                <span className="grid h-12 w-12 place-items-center rounded-xl bg-cyan-electric text-ink-950 transition group-hover:rotate-12">
+                <span className="grid h-12 w-12 place-items-center rounded-xl bg-cyan-electric text-white transition group-hover:rotate-12">
                   <I className="h-6 w-6" />
                 </span>
                 <h3 className="mt-5 font-display text-xl font-bold">{title}</h3>
@@ -193,7 +197,7 @@ export function OrbitVisual() {
   const ring2 = ["shield", "workflow", "palette", "globe"];
   return (
     <div className="relative mx-auto aspect-square w-full max-w-[480px]">
-      <div className="absolute inset-0 rounded-full bg-[radial-gradient(circle,rgba(34,225,255,0.18),transparent_65%)]" />
+      <div className="absolute inset-0 rounded-full bg-[radial-gradient(circle,rgba(229,36,47,0.18),transparent_65%)]" />
       {/* outer ring */}
       <div className="absolute inset-[4%] animate-spin-slow rounded-full border border-dashed border-cyan-electric/25 [animation-duration:40s]">
         {ring2.map((ic, k) => (
@@ -208,14 +212,14 @@ export function OrbitVisual() {
       <div className="absolute inset-[24%] rounded-full border border-cyan-electric/30 [animation:spin_26s_linear_infinite_reverse]">
         {ring1.map((ic, k) => (
           <div key={ic} className="absolute top-1/2 left-1/2 h-full w-full" style={{ transform: `translate(-50%,-50%) rotate(${k * 120}deg)` }}>
-            <span className="absolute -top-5 left-1/2 grid h-10 w-10 -translate-x-1/2 place-items-center rounded-xl bg-cyan-electric text-ink-950 shadow-[0_0_24px_rgba(34,225,255,0.6)] [animation:spin_26s_linear_infinite]">
+            <span className="absolute -top-5 left-1/2 grid h-10 w-10 -translate-x-1/2 place-items-center rounded-xl bg-cyan-electric text-white shadow-[0_0_24px_rgba(229,36,47,0.6)] [animation:spin_26s_linear_infinite]">
               <Icon name={ic} className="h-5 w-5" />
             </span>
           </div>
         ))}
       </div>
       {/* core */}
-      <div className="absolute inset-[38%] grid place-items-center rounded-full border border-cyan-electric/50 bg-ink-900 shadow-[0_0_80px_rgba(34,225,255,0.45)]">
+      <div className="absolute inset-[38%] grid place-items-center rounded-full border border-cyan-electric/50 bg-ink-900 shadow-[0_0_80px_rgba(229,36,47,0.45)]">
         <span className="absolute inset-0 animate-pulse-ring rounded-full border border-cyan-electric/50" />
         <LogoMark className="h-1/2 w-1/2" />
       </div>
@@ -238,6 +242,8 @@ export function CTASection({
       <Reveal>
         <div className="relative overflow-hidden rounded-[36px] border border-cyan-electric/20 bg-gradient-to-br from-teal-glass via-ink-800 to-ink-900 px-6 py-20 text-center sm:px-16">
           <div aria-hidden className="absolute inset-0">
+            <Image src="/team/team.jpg" alt="" fill sizes="100vw" className="object-cover object-top opacity-25" />
+            <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/60 to-black/85" />
             <ParticleField density={0.5} />
             <div className="absolute top-1/2 left-1/2 h-[500px] w-[500px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-cyan-electric/20 blur-[100px]" />
             {[1, 2, 3].map((r) => (

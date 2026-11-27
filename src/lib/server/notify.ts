@@ -30,10 +30,10 @@ export async function notify(s: Submission) {
     .filter(([, v]) => v)
     .map(
       ([k, v]) =>
-        `<tr><td style="padding:6px 12px;color:#6f8597;vertical-align:top">${esc(k)}</td><td style="padding:6px 12px;color:#0b3049">${esc(String(v)).replace(/\n/g, "<br>")}</td></tr>`,
+        `<tr><td style="padding:6px 12px;color:#6f8597;vertical-align:top">${esc(k)}</td><td style="padding:6px 12px;color:#1d1d20">${esc(String(v)).replace(/\n/g, "<br>")}</td></tr>`,
     )
     .join("");
-  const html = `<div style="font-family:Arial,sans-serif"><h2 style="color:#0b3049">${labels[s.type] ?? "New submission"}</h2><table>${rows}</table>${
+  const html = `<div style="font-family:Arial,sans-serif"><h2 style="color:#1d1d20">${labels[s.type] ?? "New submission"}</h2><table>${rows}</table>${
     s.files.length ? `<p>Files: ${s.files.map((f) => esc(f.name)).join(", ")} (view in admin dashboard)</p>` : ""
   }</div>`;
   try {

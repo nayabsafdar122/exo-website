@@ -33,12 +33,12 @@ export function Constellation() {
         <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute inset-0 h-full w-full">
           <defs>
             <radialGradient id="hubglow">
-              <stop offset="0" stopColor="#22e1ff" stopOpacity="0.7" />
-              <stop offset="1" stopColor="#22e1ff" stopOpacity="0" />
+              <stop offset="0" stopColor="#e5242f" stopOpacity="0.7" />
+              <stop offset="1" stopColor="#e5242f" stopOpacity="0" />
             </radialGradient>
           </defs>
           {stars.map((s, i) => (
-            <circle key={i} cx={s.x} cy={s.y} r={s.r * 0.35} fill="#7eeaff" opacity={0.35} />
+            <circle key={i} cx={s.x} cy={s.y} r={s.r * 0.35} fill="#ff6b74" opacity={0.35} />
           ))}
           {extraLinks.map(([a, b]) => {
             const A = nodes.find((n) => n.id === a)!;
@@ -48,7 +48,7 @@ export function Constellation() {
               <line
                 key={a + b}
                 x1={A.x} y1={A.y} x2={B.x} y2={B.y}
-                stroke={on ? "#7eeaff" : "#7eeaff"}
+                stroke={on ? "#ff6b74" : "#ff6b74"}
                 strokeOpacity={on ? 0.55 : 0.15}
                 strokeWidth={0.25}
                 strokeDasharray="0.8 1.2"
@@ -63,7 +63,7 @@ export function Constellation() {
               <motion.line
                 key={n.id}
                 x1={hub.x} y1={hub.y} x2={n.x} y2={n.y}
-                stroke="#22e1ff"
+                stroke="#e5242f"
                 strokeWidth={on ? 2 : 1}
                 strokeOpacity={on ? 0.95 : 0.35}
                 vectorEffect="non-scaling-stroke"
@@ -82,7 +82,7 @@ export function Constellation() {
         {/* hub */}
         <div className="absolute" style={{ left: `${hub.x}%`, top: `${hub.y}%`, transform: "translate(-50%,-50%)" }}>
           <span className="absolute inset-0 animate-pulse-ring rounded-full border border-cyan-electric/60" />
-          <div className="relative grid h-16 w-16 place-items-center rounded-full border border-cyan-electric/60 bg-ink-900/80 font-display text-sm font-bold tracking-widest text-cyan-electric shadow-[0_0_40px_rgba(34,225,255,0.5)] sm:h-20 sm:w-20">
+          <div className="relative grid h-16 w-16 place-items-center rounded-full border border-cyan-electric/60 bg-ink-900/80 font-display text-sm font-bold tracking-widest text-cyan-electric shadow-[0_0_40px_rgba(229,36,47,0.5)] sm:h-20 sm:w-20">
             EXO
           </div>
         </div>
@@ -104,14 +104,14 @@ export function Constellation() {
                 className={cn(
                   "relative block rounded-full border-2 transition-all duration-300",
                   on
-                    ? "h-5 w-5 border-white bg-cyan-electric shadow-[0_0_24px_#22e1ff]"
+                    ? "h-5 w-5 border-white bg-cyan-electric shadow-[0_0_24px_#e5242f]"
                     : "h-3.5 w-3.5 border-cyan-electric/70 bg-ink-900 group-hover:bg-cyan-electric",
                 )}
               />
               <span
                 className={cn(
                   "absolute top-full left-1/2 mt-2 -translate-x-1/2 rounded-md px-2 py-0.5 text-[11px] font-semibold whitespace-nowrap transition-colors sm:text-xs",
-                  on ? "bg-cyan-electric text-ink-950" : "bg-ink-950/70 text-mist",
+                  on ? "bg-cyan-electric text-white" : "bg-ink-950/70 text-mist",
                 )}
               >
                 {n.label}
@@ -130,7 +130,7 @@ export function Constellation() {
               className={cn(
                 "rounded-full border px-4 py-2 text-sm transition-all",
                 active === n.id
-                  ? "border-cyan-electric bg-cyan-electric/15 text-white shadow-[0_0_20px_-4px_rgba(34,225,255,0.6)]"
+                  ? "border-cyan-electric bg-cyan-electric/15 text-white shadow-[0_0_20px_-4px_rgba(229,36,47,0.6)]"
                   : "border-white/10 text-mist hover:border-cyan-electric/40 hover:text-white",
               )}
             >

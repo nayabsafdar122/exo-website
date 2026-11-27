@@ -69,7 +69,7 @@ function Login({ onDone, configured }: { onDone: () => void; configured: boolean
         <label className="label mt-6" htmlFor="pw">Password</label>
         <input id="pw" type="password" value={pw} onChange={(e) => setPw(e.target.value)} className="input" autoFocus />
         {err && <p className="mt-3 text-sm text-red-300">{err}</p>}
-        <button disabled={busy || !pw} className="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-cyan-electric py-3 font-bold text-ink-950 disabled:opacity-50">
+        <button disabled={busy || !pw} className="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-cyan-electric py-3 font-bold text-white disabled:opacity-50">
           {busy && <LoaderCircle className="h-4 w-4 animate-spin" />} Sign in
         </button>
       </motion.form>
@@ -263,7 +263,7 @@ export function AdminDashboard() {
           <div className="divide-y divide-white/5">
             {filtered.map((r) => (
               <button key={r.id} onClick={() => setSel(r)} className="flex w-full flex-wrap items-center gap-4 px-5 py-4 text-left transition hover:bg-white/[0.03]">
-                <span className={cn("h-2 w-2 rounded-full", r.status === "new" ? "bg-cyan-electric shadow-[0_0_8px_#22e1ff]" : "bg-transparent")} />
+                <span className={cn("h-2 w-2 rounded-full", r.status === "new" ? "bg-cyan-electric shadow-[0_0_8px_#e5242f]" : "bg-transparent")} />
                 <div className="min-w-0 flex-1">
                   <p className="truncate font-semibold">{r.name || r.email || "Anonymous"}</p>
                   <p className="truncate text-sm text-mist">{r.data.service || r.data.role || r.data.message || r.email}</p>
@@ -344,7 +344,7 @@ export function AdminDashboard() {
               </dl>
               <div className="mt-8 flex gap-3">
                 {sel.email && (
-                  <a href={`mailto:${sel.email}`} className="flex-1 rounded-xl bg-cyan-electric py-3 text-center text-sm font-bold text-ink-950">
+                  <a href={`mailto:${sel.email}`} className="flex-1 rounded-xl bg-cyan-electric py-3 text-center text-sm font-bold text-white">
                     Reply by email
                   </a>
                 )}

@@ -46,7 +46,7 @@ export function IndustryList() {
                 animate={{ rotate: r % 2 ? 360 : -360 }}
                 transition={{ duration: 16 + r * 5, repeat: Infinity, ease: "linear" }}
               >
-                <span className="absolute -top-1 left-1/2 h-2 w-2 rounded-full bg-cyan-electric shadow-[0_0_10px_#22e1ff]" />
+                <span className="absolute -top-1 left-1/2 h-2 w-2 rounded-full bg-cyan-electric shadow-[0_0_10px_#e5242f]" />
               </motion.span>
             ))}
             <span className="relative font-display text-3xl font-bold">{it.name}</span>
@@ -67,7 +67,7 @@ export function IndustryList() {
                 active === k ? "translate-x-3 text-white" : "text-white/20 hover:text-white/50",
               )}
             >
-              {active === k && <span className="mr-3 inline-block h-3 w-3 rounded-full bg-cyan-electric align-middle shadow-[0_0_12px_#22e1ff]" />}
+              {active === k && <span className="mr-3 inline-block h-3 w-3 rounded-full bg-cyan-electric align-middle shadow-[0_0_12px_#e5242f]" />}
               {x.name}
             </button>
           </li>
@@ -80,7 +80,7 @@ export function IndustryList() {
           <p className="text-xs font-bold tracking-[0.2em] text-cyan-electric uppercase">Industry</p>
           <h3 className="mt-2 font-display text-3xl font-bold">{it.name}</h3>
           <p className="mt-4 leading-relaxed text-mist">{it.text}</p>
-          <Link href="/quote" className="group mt-6 inline-flex items-center gap-2 rounded-full border border-cyan-electric/40 px-5 py-2.5 text-sm font-semibold transition hover:bg-cyan-electric hover:text-ink-950">
+          <Link href="/quote" className="group mt-6 inline-flex items-center gap-2 rounded-full border border-cyan-electric/40 px-5 py-2.5 text-sm font-semibold transition hover:bg-cyan-electric hover:text-white">
             Learn More <ArrowUpRight className="h-4 w-4 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </Link>
         </motion.div>

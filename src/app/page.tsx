@@ -2,7 +2,9 @@ import Link from "next/link";
 import { ArrowUpRight, GraduationCap, Rocket, Users } from "lucide-react";
 import { Hero } from "@/components/sections/Hero";
 import { CTASection, PostCard, SmarterBand } from "@/components/sections/Shared";
-import { AboutCollage, BigStats, LeadSection, ServiceColumns, TechLogoWall, WhyUs } from "@/components/sections/HomeBlocks";
+import { AboutCollage, AIApproach, BigStats, LeadSection, ServiceColumns, TechLogoWall, WhyUs } from "@/components/sections/HomeBlocks";
+import { TeamShowcase } from "@/components/sections/Team";
+import { BgVideo } from "@/components/effects/BgVideo";
 import { IndustryList } from "@/components/sections/IndustryList";
 import { ProductShowcase } from "@/components/sections/ProductShowcase";
 import { DeliveryPath } from "@/components/sections/DeliveryPath";
@@ -67,16 +69,24 @@ export default function Home() {
 
       {/* ── Delivery framework ── */}
       <section className="container-x py-20">
-        <div className="mb-16 flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-end">
-          <SectionHeading
-            align="left"
-            eyebrow="How we work"
-            title="Our agile delivery"
-            highlight="framework"
-            text="A proven three-stage process that keeps you in control, de-risks delivery and gets real value into users' hands quickly."
-          />
-          <Reveal>
-            <ButtonLink href="/quote">Start your project</ButtonLink>
+        <div className="mb-16 grid items-center gap-10 lg:grid-cols-2">
+          <div>
+            <SectionHeading
+              align="left"
+              eyebrow="Transforming your vision into scalable technology"
+              title="Our agile delivery"
+              highlight="framework"
+              text="A proven three-stage process that keeps you in control, de-risks delivery and gets real value into users' hands quickly."
+            />
+            <Reveal className="mt-8">
+              <ButtonLink href="/quote">Start your project</ButtonLink>
+            </Reveal>
+          </div>
+          <Reveal delay={0.15}>
+            <div className="relative aspect-video overflow-hidden rounded-3xl border border-white/10 shadow-[0_40px_100px_-40px_rgba(229,36,47,0.6)]">
+              <BgVideo src="/videos/ai-circuit.mp4" poster="/videos/ai-circuit.jpg" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
+            </div>
           </Reveal>
         </div>
         <DeliveryPath />
@@ -94,6 +104,9 @@ export default function Home() {
           <ProductShowcase />
         </Reveal>
       </section>
+
+      <AIApproach />
+      <TeamShowcase />
 
       {/* ── Industries ── */}
       <section className="container-x py-20">

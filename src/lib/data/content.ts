@@ -11,6 +11,7 @@ export type Product = {
   tagline: string;
   description: string;
   status: "Live" | "Beta" | "In development" | "R&D";
+  image: string;
   features: string[];
   audience: { title: string; text: string }[];
   accent: string;
@@ -25,6 +26,7 @@ export const products: Product[] = [
     description:
       "A plug-and-play AI assistant trained on your business knowledge. Answers questions, captures leads and books meetings around the clock — the same technology powering the assistant on this website.",
     status: "Beta",
+    image: "/products/assist.jpg",
     features: ["Trained on your documents", "Lead capture & CRM sync", "Web + WhatsApp channels", "Analytics dashboard"],
     audience: [
       { title: "For Businesses", text: "Answer customer questions instantly and never miss a lead." },
@@ -32,41 +34,61 @@ export const products: Product[] = [
       { title: "For Sales", text: "Qualify visitors and book meetings automatically." },
       { title: "For Customers", text: "Get accurate answers 24/7 in seconds." },
     ],
-    accent: "#22e1ff",
+    accent: "#e5242f",
     sample: true,
   },
   {
     slug: "exo-flow",
     name: "EXO Flow",
-    tagline: "Workflow automation for growing teams",
+    tagline: "n8n & AI workflow automation for growing teams",
     description:
-      "Visual workflow builder that connects your apps and automates approvals, invoicing, onboarding and reporting with AI steps built in.",
+      "Ready-made automation packs built on n8n with AI steps — connect WhatsApp, email, forms and your CRM so leads, invoices and reports move on their own.",
     status: "In development",
-    features: ["Drag-and-drop workflows", "100+ integrations", "AI document steps", "Audit logs"],
+    image: "/products/flow.jpg",
+    features: ["Visual n8n workflows", "AI classification steps", "WhatsApp & email automation", "CRM & API integrations"],
     audience: [
       { title: "For Operations", text: "Automate repetitive approvals and hand-offs." },
+      { title: "For Sales", text: "Route and follow up every lead instantly." },
       { title: "For Finance", text: "Process invoices and reconciliations automatically." },
-      { title: "For HR", text: "Streamline onboarding and offboarding." },
-      { title: "For Managers", text: "See live KPIs without chasing reports." },
+      { title: "For Managers", text: "Get daily summaries without chasing reports." },
     ],
-    accent: "#14b8c4",
+    accent: "#ff3b47",
     sample: true,
   },
   {
-    slug: "exo-shield",
-    name: "EXO Shield",
-    tagline: "Fraud & identity verification toolkit",
+    slug: "exo-insight",
+    name: "EXO Insight",
+    tagline: "Live BI dashboards & predictive analytics",
     description:
-      "KYC onboarding, document verification and transaction risk scoring APIs designed for fintechs and marketplaces.",
-    status: "R&D",
-    features: ["Document OCR", "Liveness detection", "Risk scoring API", "Compliance reports"],
+      "Power BI and custom dashboards that pull data from every system into one live view — with forecasting that shows where your business is heading.",
+    status: "Beta",
+    image: "/products/insight.jpg",
+    features: ["Power BI dashboards", "Auto-refreshing KPIs", "Sales & demand forecasting", "Data pipelines included"],
     audience: [
-      { title: "For Fintechs", text: "Onboard customers securely in minutes." },
-      { title: "For Marketplaces", text: "Verify sellers and reduce fraud." },
-      { title: "For Compliance", text: "Exportable audit-ready reports." },
-      { title: "For Developers", text: "Clean REST APIs and SDKs." },
+      { title: "For Owners", text: "See the whole business on one screen." },
+      { title: "For Managers", text: "Track team KPIs in real time." },
+      { title: "For Finance", text: "Accurate revenue and cash-flow forecasts." },
+      { title: "For Marketing", text: "Know exactly which campaigns perform." },
     ],
-    accent: "#7eeaff",
+    accent: "#ff6b74",
+    sample: true,
+  },
+  {
+    slug: "exo-commerce",
+    name: "EXO Commerce",
+    tagline: "AI-powered online store platform",
+    description:
+      "A fast, beautiful e-commerce platform with secure payments, inventory management and AI product search that helps shoppers find what they want.",
+    status: "In development",
+    image: "/products/commerce.jpg",
+    features: ["AI product search", "Secure payments", "Inventory & orders", "Mobile-first storefront"],
+    audience: [
+      { title: "For Retailers", text: "Launch a premium online store quickly." },
+      { title: "For Shoppers", text: "Find products in seconds with AI search." },
+      { title: "For Operations", text: "Manage stock and orders in one place." },
+      { title: "For Growth", text: "Built-in SEO and analytics from day one." },
+    ],
+    accent: "#e5242f",
     sample: true,
   },
 ];
@@ -103,7 +125,7 @@ export const projects: Project[] = [
       { value: "24/7", label: "Self-service access" },
     ],
     stack: ["React Native", "Node.js", "PostgreSQL", "Stripe"],
-    accent: "#22e1ff",
+    accent: "#e5242f",
     sample: true,
   },
   {
@@ -121,7 +143,7 @@ export const projects: Project[] = [
       { value: "24/7", label: "Coverage" },
     ],
     stack: ["Next.js", "Python", "LLM APIs", "Vector DB"],
-    accent: "#14b8c4",
+    accent: "#b3121d",
     sample: true,
   },
   {
@@ -139,7 +161,7 @@ export const projects: Project[] = [
       { value: "Audit", label: "Full transaction trail" },
     ],
     stack: ["Flutter", "Go", "PostgreSQL", "AWS"],
-    accent: "#7eeaff",
+    accent: "#ff6b74",
     sample: true,
   },
   {
@@ -157,7 +179,7 @@ export const projects: Project[] = [
       { value: "Live", label: "KPI dashboard" },
     ],
     stack: ["n8n", "Python", "Supabase", "Power BI"],
-    accent: "#22e1ff",
+    accent: "#e5242f",
     sample: true,
   },
 ];
@@ -237,11 +259,16 @@ export const techStack = [
 ];
 
 /* ───────────────────────── Team ───────────────────────── */
-export const team = [
-  { name: "Founder Name", role: "Founder & CEO", bio: "Leads company vision, strategy and partnerships.", linkedin: "#", sample: true },
-  { name: "Team Member", role: "Head of Engineering", bio: "Oversees architecture, quality and delivery.", linkedin: "#", sample: true },
-  { name: "Team Member", role: "AI / ML Lead", bio: "Drives AI research and intelligent product features.", linkedin: "#", sample: true },
-  { name: "Team Member", role: "Design Lead", bio: "Owns product experience and brand design.", linkedin: "#", sample: true },
+export type TeamMember = { name: string; role: string; bio: string; photo: string; linkedin: string; featured?: boolean };
+
+/** Add each person's name when available — cards show the role until then. */
+export const team: TeamMember[] = [
+  { name: "", role: "Chief Executive Officer (CEO)", bio: "Leads EXO's vision, strategy, partnerships and global growth.", photo: "/team/ceo.jpg", linkedin: "#", featured: true },
+  { name: "", role: "Co-Founder", bio: "Co-founded EXO and drives operations, delivery and client success.", photo: "/team/cofounder.jpg", linkedin: "#", featured: true },
+  { name: "", role: "Team Member", bio: "Part of the EXO team building intelligent products.", photo: "/team/member-1.jpg", linkedin: "#" },
+  { name: "", role: "Team Member", bio: "Part of the EXO team building intelligent products.", photo: "/team/member-3.jpg", linkedin: "#" },
+  { name: "", role: "Team Member", bio: "Part of the EXO team building intelligent products.", photo: "/team/member-4.jpg", linkedin: "#" },
+  { name: "", role: "Team Member", bio: "Part of the EXO team building intelligent products.", photo: "/team/member-2.jpg", linkedin: "#" },
 ];
 
 /* ───────────────────────── Values ───────────────────────── */

@@ -28,7 +28,7 @@ export function JobBoard() {
             <button
               key={f}
               onClick={() => setFilter(f)}
-              className={cn("relative rounded-full px-5 py-2.5 text-sm font-semibold transition", filter === f ? "text-ink-950" : "text-mist hover:text-white")}
+              className={cn("relative rounded-full px-5 py-2.5 text-sm font-semibold transition", filter === f ? "text-white" : "text-mist hover:text-white")}
             >
               {filter === f && <motion.span layoutId="job-f" className="absolute inset-0 rounded-full bg-cyan-electric" />}
               <span className="relative">
@@ -80,7 +80,7 @@ export function JobBoard() {
                           </ul>
                           <button
                             onClick={() => apply(j.title)}
-                            className="mt-6 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-cyan-electric to-aqua px-6 py-2.5 text-sm font-bold text-ink-950 transition hover:-translate-y-0.5"
+                            className="mt-6 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-cyan-electric to-aqua px-6 py-2.5 text-sm font-bold text-white transition hover:-translate-y-0.5"
                           >
                             <Briefcase className="h-4 w-4" /> Apply for this role
                           </button>

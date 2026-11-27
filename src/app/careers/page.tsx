@@ -73,7 +73,7 @@ export default function CareersPage() {
                   <ol className="mt-4 grid gap-3 sm:grid-cols-2">
                     {steps.map((s, k) => (
                       <li key={s} className="flex items-center gap-3 rounded-xl border border-white/10 bg-ink-950/40 p-3 text-sm">
-                        <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-cyan-electric font-bold text-ink-950">{k + 1}</span>
+                        <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-cyan-electric font-bold text-white">{k + 1}</span>
                         {s}
                       </li>
                     ))}

@@ -17,7 +17,7 @@ export function Accordion({ items, defaultOpen = 0 }: { items: { q: string; a: s
             key={it.q}
             className={cn(
               "glass overflow-hidden rounded-2xl transition-colors duration-300",
-              isOpen && "border-cyan-electric/40 shadow-[0_10px_40px_-20px_rgba(34,225,255,0.5)]",
+              isOpen && "border-cyan-electric/40 shadow-[0_10px_40px_-20px_rgba(229,36,47,0.5)]",
             )}
           >
             <button
@@ -31,7 +31,7 @@ export function Accordion({ items, defaultOpen = 0 }: { items: { q: string; a: s
               <span
                 className={cn(
                   "grid h-9 w-9 shrink-0 place-items-center rounded-full border transition-all duration-300",
-                  isOpen ? "rotate-45 border-cyan-electric bg-cyan-electric text-ink-950" : "border-white/15 text-cyan-electric",
+                  isOpen ? "rotate-45 border-cyan-electric bg-cyan-electric text-white" : "border-white/15 text-cyan-electric",
                 )}
               >
                 <Plus className="h-4 w-4" />

@@ -38,7 +38,7 @@ export default function ContactPage() {
                 rel="noopener noreferrer"
                 className="glass group flex items-center gap-4 rounded-2xl p-5 transition hover:-translate-y-0.5 hover:border-cyan-electric/40"
               >
-                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-cyan-electric/10 text-cyan-electric transition group-hover:bg-cyan-electric group-hover:text-ink-950">
+                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-cyan-electric/10 text-cyan-electric transition group-hover:bg-cyan-electric group-hover:text-white">
                   <I className="h-5 w-5" />
                 </span>
                 <span className="min-w-0">

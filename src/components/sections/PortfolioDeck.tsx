@@ -58,13 +58,13 @@ export function ProjectVisual({ p, variant = 0 }: { p: Project; variant?: number
   );
 }
 
-const deckBg = ["#c9f4fb", "#bfeee8", "#d6ecff", "#d3f5e6"];
+const deckBg = ["#ffd6c9", "#ffe3d3", "#fbd3d6", "#ffe8cf"];
 
 /** Phone mockup with an abstract app screen tinted by the project accent. */
 function Phone({ p, tilt, variant }: { p: Project; tilt: number; variant: number }) {
   return (
     <div
-      className="relative w-[150px] shrink-0 rounded-[30px] border-[5px] border-ink-950 bg-ink-950 p-1 shadow-[0_30px_60px_-20px_rgba(2,11,20,0.6)] sm:w-[180px]"
+      className="relative w-[150px] shrink-0 rounded-[30px] border-[5px] border-ink-950 bg-ink-950 p-1 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.6)] sm:w-[180px]"
       style={{ transform: `rotate(${tilt}deg)` }}
     >
       <div className="absolute top-2 left-1/2 z-10 h-3.5 w-14 -translate-x-1/2 rounded-full bg-ink-950" />
@@ -96,7 +96,7 @@ function Phone({ p, tilt, variant }: { p: Project; tilt: number; variant: number
             <div className="grid grid-cols-2 gap-2">
               {Array.from({ length: 6 }).map((_, k) => (
                 <div key={k} className="rounded-lg bg-slate-100 p-1.5">
-                  <div className="h-10 rounded-md" style={{ background: k % 2 ? `${p.accent}99` : "#0b3a55" }} />
+                  <div className="h-10 rounded-md" style={{ background: k % 2 ? `${p.accent}99` : "#1c1c1f" }} />
                   <div className="mt-1 h-1.5 w-3/4 rounded bg-slate-300" />
                   <div className="mt-1 h-1.5 w-1/2 rounded bg-slate-200" />
                 </div>

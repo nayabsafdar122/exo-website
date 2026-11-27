@@ -101,7 +101,7 @@ export function NewsletterFormInner() {
         />
         <button
           disabled={state === "loading"}
-          className="grid h-9 w-9 place-items-center rounded-full bg-cyan-electric text-ink-950 transition hover:scale-105"
+          className="grid h-9 w-9 place-items-center rounded-full bg-cyan-electric text-white transition hover:scale-105"
           aria-label="Subscribe"
         >
           <ArrowRight className="h-4 w-4" />

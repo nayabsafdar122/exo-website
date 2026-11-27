@@ -49,7 +49,7 @@ function RichText({ text, onNavigate }: { text: string; onNavigate: () => void }
               key={a.href + a.label}
               href={a.href}
               onClick={onNavigate}
-              className="inline-flex items-center gap-1 rounded-full border border-cyan-electric/40 bg-cyan-electric/10 px-3 py-1.5 text-xs font-semibold text-cyan-soft transition hover:bg-cyan-electric hover:text-ink-950"
+              className="inline-flex items-center gap-1 rounded-full border border-cyan-electric/40 bg-cyan-electric/10 px-3 py-1.5 text-xs font-semibold text-cyan-soft transition hover:bg-cyan-electric hover:text-white"
             >
               {a.label} <ArrowUpRight className="h-3 w-3" />
             </Link>
@@ -181,7 +181,7 @@ export function ChatWidget() {
           whileHover={{ scale: 1.06 }}
           whileTap={{ scale: 0.95 }}
           aria-label={open ? "Close chat" : "Open AI assistant"}
-          className="relative grid h-16 w-16 place-items-center rounded-full bg-gradient-to-br from-cyan-electric to-aqua text-ink-950 shadow-[0_10px_40px_-5px_rgba(34,225,255,0.7)]"
+          className="relative grid h-16 w-16 place-items-center rounded-full bg-gradient-to-br from-cyan-electric to-aqua text-white shadow-[0_10px_40px_-5px_rgba(229,36,47,0.7)]"
         >
           {!open && <span className="absolute inset-0 animate-pulse-ring rounded-full bg-cyan-electric/50" />}
           <AnimatePresence mode="wait" initial={false}>
@@ -264,7 +264,7 @@ export function ChatWidget() {
                       className={cn(
                         "max-w-[82%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed",
                         m.role === "user"
-                          ? "rounded-br-sm bg-gradient-to-br from-cyan-electric to-aqua font-medium text-ink-950"
+                          ? "rounded-br-sm bg-gradient-to-br from-cyan-electric to-aqua font-medium text-white"
                           : "rounded-tl-sm border border-white/10 bg-ink-950/50 text-mist",
                       )}
                     >
@@ -325,7 +325,7 @@ export function ChatWidget() {
                 />
                 <button
                   disabled={!input.trim() || busy}
-                  className="grid h-10 w-10 place-items-center rounded-xl bg-cyan-electric text-ink-950 transition hover:scale-105 disabled:opacity-40 disabled:hover:scale-100"
+                  className="grid h-10 w-10 place-items-center rounded-xl bg-cyan-electric text-white transition hover:scale-105 disabled:opacity-40 disabled:hover:scale-100"
                   aria-label="Send"
                 >
                   <Send className="h-4 w-4" />

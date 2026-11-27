@@ -1,5 +1,5 @@
 import {
-  Award, Brain, Building2, CodeXml, Globe, GraduationCap, Handshake, Lightbulb, Palette, ShieldCheck,
+  Award, Brain, Building2, ChartColumnIncreasing, Cloud, Megaphone, CodeXml, Globe, GraduationCap, Handshake, Lightbulb, Palette, ShieldCheck,
   ShoppingCart, Smartphone, Sprout, Stethoscope, Truck, Wallet, Workflow, type LucideIcon,
 } from "lucide-react";
 
@@ -10,6 +10,9 @@ export const iconMap: Record<string, LucideIcon> = {
   shield: ShieldCheck,
   workflow: Workflow,
   palette: Palette,
+  chart: ChartColumnIncreasing,
+  cloud: Cloud,
+  megaphone: Megaphone,
   wallet: Wallet,
   stethoscope: Stethoscope,
   graduation: GraduationCap,

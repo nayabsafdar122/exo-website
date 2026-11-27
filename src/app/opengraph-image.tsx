@@ -15,18 +15,18 @@ export default function OG() {
           flexDirection: "column",
           justifyContent: "center",
           padding: 80,
-          background: "radial-gradient(circle at 80% 10%, #0e4a5f 0%, #052033 55%, #031524 100%)",
+          background: "radial-gradient(circle at 80% 10%, #3a0d11 0%, #0b0b0c 55%, #060606 100%)",
           color: "white",
           fontFamily: "sans-serif",
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
-          <div style={{ width: 72, height: 72, borderRadius: 18, border: "4px solid #22e1ff", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 40, color: "#22e1ff", fontWeight: 800 }}>X</div>
+          <div style={{ width: 72, height: 72, borderRadius: 18, border: "4px solid #e5242f", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 40, color: "#e5242f", fontWeight: 800 }}>X</div>
           <div style={{ fontSize: 44, fontWeight: 800, letterSpacing: 8 }}>EXO</div>
-          <div style={{ fontSize: 26, color: "#7eeaff", marginLeft: 12 }}>Exor-Innovation</div>
+          <div style={{ fontSize: 26, color: "#ff6b74", marginLeft: 12 }}>Exor-Innovation</div>
         </div>
         <div style={{ fontSize: 92, fontWeight: 800, marginTop: 50, lineHeight: 1.05 }}>Building Tomorrow.</div>
-        <div style={{ fontSize: 92, fontWeight: 800, color: "#22e1ff", lineHeight: 1.05 }}>Today.</div>
+        <div style={{ fontSize: 92, fontWeight: 800, color: "#e5242f", lineHeight: 1.05 }}>Today.</div>
         <div style={{ fontSize: 30, color: "#a9bccd", marginTop: 36 }}>AI · Web · Mobile · FinTech · Automation · UI/UX</div>
       </div>
     ),

@@ -60,7 +60,7 @@ export const nav = [
 
 /** Honest, capability-based stats. Replace with real numbers as the company grows. */
 export const stats = [
-  { value: 6, suffix: "", label: "Core service lines" },
+  { value: 7, suffix: "", label: "Core service lines" },
   { value: 5, suffix: "", label: "Markets served" },
   { value: 24, suffix: "/7", label: "AI assistant support" },
   { value: 24, suffix: "h", label: "Inquiry response target" },

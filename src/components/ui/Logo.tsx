@@ -7,21 +7,21 @@ export function LogoMark({ className }: { className?: string }) {
     <svg viewBox="0 0 48 48" className={cn("h-9 w-9", className)} aria-hidden>
       <defs>
         <linearGradient id="exo-g" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#22e1ff" />
-          <stop offset="1" stopColor="#14b8c4" />
+          <stop offset="0" stopColor="#e5242f" />
+          <stop offset="1" stopColor="#b3121d" />
         </linearGradient>
       </defs>
       <path
         d="M24 2.5 42.6 13.25v21.5L24 45.5 5.4 34.75v-21.5L24 2.5Z"
-        fill="rgba(34,225,255,0.08)"
+        fill="rgba(229,36,47,0.08)"
         stroke="url(#exo-g)"
         strokeWidth="2.2"
       />
       <path d="M15 15l18 18M33 15 15 33" stroke="url(#exo-g)" strokeWidth="3.2" strokeLinecap="round" />
-      <circle cx="15" cy="15" r="2.6" fill="#22e1ff" />
-      <circle cx="33" cy="33" r="2.6" fill="#14b8c4" />
-      <circle cx="33" cy="15" r="2.6" fill="#7eeaff" />
-      <circle cx="15" cy="33" r="2.6" fill="#22e1ff" />
+      <circle cx="15" cy="15" r="2.6" fill="#e5242f" />
+      <circle cx="33" cy="33" r="2.6" fill="#b3121d" />
+      <circle cx="33" cy="15" r="2.6" fill="#ff6b74" />
+      <circle cx="15" cy="33" r="2.6" fill="#e5242f" />
       <circle cx="24" cy="24" r="3.4" fill="#fff" />
     </svg>
   );

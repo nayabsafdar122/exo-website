@@ -4,32 +4,13 @@ import { AnimatePresence, motion, useMotionValue, useSpring, useTransform } from
 import { Sparkles } from "lucide-react";
 import { useEffect, useState } from "react";
 import { ParticleField } from "@/components/effects/ParticleField";
+import { BgVideo } from "@/components/effects/BgVideo";
 import { Counter } from "@/components/effects/Reveal";
 import { ButtonLink } from "@/components/ui/Button";
 import { site, stats } from "@/lib/site";
 
 const rotating = ["AI Solutions", "Web Platforms", "Mobile Apps", "Smart Automation", "FinTech Systems"];
 const ease = [0.22, 1, 0.36, 1] as const;
-
-/** Abstract night-city skyline drawn with CSS — gives the hero "photo" depth without stock images. */
-function Skyline() {
-  const towers = [42, 66, 50, 88, 58, 96, 44, 72, 38, 84, 62, 70, 46, 90, 54, 78, 40, 64, 52, 86];
-  return (
-    <div aria-hidden className="absolute inset-x-0 bottom-0 flex h-[62%] items-end gap-1.5 px-2 opacity-60 blur-[1.5px]">
-      {towers.map((h, i) => (
-        <div key={i} className="relative flex-1 rounded-t-[3px] bg-gradient-to-t from-ink-950 via-ink-800 to-ink-700/80" style={{ height: `${h}%` }}>
-          <div
-            className="absolute inset-x-[18%] top-[6%] bottom-0 opacity-70"
-            style={{
-              backgroundImage: "radial-gradient(circle, rgba(126,234,255,0.55) 1px, transparent 1.6px)",
-              backgroundSize: "9px 12px",
-            }}
-          />
-        </div>
-      ))}
-    </div>
-  );
-}
 
 export function Hero() {
   const [i, setI] = useState(0);
@@ -55,12 +36,14 @@ export function Hero() {
       className="relative -mt-[72px] overflow-hidden pt-[72px]"
     >
       <div aria-hidden className="absolute inset-0">
-        <motion.div style={{ x: bx }} className="absolute -inset-x-10 inset-y-0">
-          <Skyline />
+        {/* Temporary hero video — replace /public/videos/hero.mp4 with the final one */}
+        <motion.div style={{ x: bx, scale: 1.06 }} className="absolute inset-0">
+          <BgVideo src="/videos/hero.mp4" poster="/videos/hero.jpg" />
         </motion.div>
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_30%,rgba(13,58,76,0.55),rgba(3,16,28,0.92)_70%)]" />
-        <motion.div style={{ x: ox, y: oy }} className="absolute top-10 left-1/2 h-[520px] w-[900px] -translate-x-1/2 rounded-full bg-cyan-electric/15 blur-[130px]" />
-        <ParticleField density={0.8} />
+        <div className="absolute inset-0 bg-black/65" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_40%,transparent_20%,rgba(0,0,0,0.75)_80%)]" />
+        <motion.div style={{ x: ox, y: oy }} className="absolute top-10 left-1/2 h-[520px] w-[900px] -translate-x-1/2 rounded-full bg-cyan-electric/10 blur-[130px]" />
+        <ParticleField density={0.5} className="opacity-60" />
         <div className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-ink-900 to-transparent" />
       </div>
 

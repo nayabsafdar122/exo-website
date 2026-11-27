@@ -19,8 +19,8 @@ export function DeliveryPath() {
       <svg viewBox="0 0 1000 900" preserveAspectRatio="none" className="pointer-events-none absolute inset-0 hidden h-full w-full md:block" aria-hidden>
         <defs>
           <linearGradient id="pathg" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#22e1ff" />
-            <stop offset="1" stopColor="#14b8c4" />
+            <stop offset="0" stopColor="#e5242f" />
+            <stop offset="1" stopColor="#b3121d" />
           </linearGradient>
           <filter id="glow">
             <feGaussianBlur stdDeviation="6" result="b" />
@@ -30,7 +30,7 @@ export function DeliveryPath() {
             </feMerge>
           </filter>
         </defs>
-        <path d="M 500 0 C 430 150, 570 300, 500 450 S 430 750, 500 900" fill="none" stroke="rgba(126,234,255,0.12)" strokeWidth="3" strokeDasharray="6 10" />
+        <path d="M 500 0 C 430 150, 570 300, 500 450 S 430 750, 500 900" fill="none" stroke="rgba(255,107,116,0.12)" strokeWidth="3" strokeDasharray="6 10" />
         <motion.path
           d="M 500 0 C 430 150, 570 300, 500 450 S 430 750, 500 900"
           fill="none"
@@ -44,7 +44,7 @@ export function DeliveryPath() {
 
       {/* mobile vertical line */}
       <div className="absolute top-0 bottom-0 left-7 w-px bg-cyan-electric/15 md:hidden">
-        <motion.div style={{ scaleY: length }} className="h-full w-full origin-top bg-cyan-electric shadow-[0_0_10px_#22e1ff]" />
+        <motion.div style={{ scaleY: length }} className="h-full w-full origin-top bg-cyan-electric shadow-[0_0_10px_#e5242f]" />
       </div>
 
       <div className="relative space-y-16 md:space-y-10">
@@ -61,10 +61,10 @@ export function DeliveryPath() {
             >
               <div className={`md:w-1/2 ${right ? "md:pl-[10%]" : "md:pr-[10%]"}`}>
                 <div className="glass group relative rounded-3xl p-7 transition hover:border-cyan-electric/40 sm:p-8">
-                  <span className="absolute top-1/2 -left-[3.15rem] grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full border-2 border-cyan-electric bg-ink-900 font-display text-sm font-bold text-cyan-electric shadow-[0_0_24px_rgba(34,225,255,0.6)] md:hidden">
+                  <span className="absolute top-1/2 -left-[3.15rem] grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full border-2 border-cyan-electric bg-ink-900 font-display text-sm font-bold text-cyan-electric shadow-[0_0_24px_rgba(229,36,47,0.6)] md:hidden">
                     {i + 1}
                   </span>
-                  <span className="font-display text-6xl font-bold text-transparent [-webkit-text-stroke:1.5px_rgba(34,225,255,0.55)] transition group-hover:[-webkit-text-stroke:1.5px_#22e1ff]">
+                  <span className="font-display text-6xl font-bold text-transparent [-webkit-text-stroke:1.5px_rgba(229,36,47,0.55)] transition group-hover:[-webkit-text-stroke:1.5px_#e5242f]">
                     {s.n}
                   </span>
                   <h3 className="mt-3 font-display text-2xl font-bold">{s.title}</h3>

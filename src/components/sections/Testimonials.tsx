@@ -37,7 +37,7 @@ export function Testimonials() {
           >
             <blockquote className="mt-6 font-display text-xl leading-relaxed font-medium text-white sm:text-2xl">“{t.quote}”</blockquote>
             <div className="mt-8 flex items-center gap-4">
-              <div className="grid h-12 w-12 place-items-center rounded-full bg-gradient-to-br from-cyan-electric to-aqua font-display font-bold text-ink-950">
+              <div className="grid h-12 w-12 place-items-center rounded-full bg-gradient-to-br from-cyan-electric to-aqua font-display font-bold text-white">
                 {t.name.split(" ").map((w) => w[0]).join("").slice(0, 2)}
               </div>
               <div>

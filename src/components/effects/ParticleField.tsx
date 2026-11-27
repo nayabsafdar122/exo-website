@@ -63,7 +63,7 @@ export function ParticleField({ className, density = 1 }: { className?: string; 
           const d = dx * dx + dy * dy;
           if (d < link * link) {
             const a = 1 - Math.sqrt(d) / link;
-            ctx.strokeStyle = `rgba(34,225,255,${a * 0.22})`;
+            ctx.strokeStyle = `rgba(229,36,47,${a * 0.22})`;
             ctx.lineWidth = 0.7;
             ctx.beginPath();
             ctx.moveTo(p.x, p.y);
@@ -73,7 +73,7 @@ export function ParticleField({ className, density = 1 }: { className?: string; 
         }
         const md = Math.hypot(mouse.x - p.x, mouse.y - p.y);
         if (md < 200) {
-          ctx.strokeStyle = `rgba(126,234,255,${(1 - md / 200) * 0.55})`;
+          ctx.strokeStyle = `rgba(255,107,116,${(1 - md / 200) * 0.55})`;
           ctx.lineWidth = 0.9;
           ctx.beginPath();
           ctx.moveTo(p.x, p.y);
@@ -81,8 +81,8 @@ export function ParticleField({ className, density = 1 }: { className?: string; 
           ctx.stroke();
         }
         ctx.beginPath();
-        ctx.fillStyle = p.hue > 0.7 ? "rgba(255,255,255,0.9)" : "rgba(34,225,255,0.85)";
-        ctx.shadowColor = "#22e1ff";
+        ctx.fillStyle = p.hue > 0.7 ? "rgba(255,255,255,0.9)" : "rgba(229,36,47,0.85)";
+        ctx.shadowColor = "#e5242f";
         ctx.shadowBlur = 8;
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
         ctx.fill();

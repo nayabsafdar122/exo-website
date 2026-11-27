@@ -69,7 +69,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
             <ul className="mt-6 space-y-3">
               {s.outcomes.map((o) => (
                 <li key={o} className="flex items-center gap-3">
-                  <span className="grid h-6 w-6 place-items-center rounded-full bg-cyan-electric text-ink-950">
+                  <span className="grid h-6 w-6 place-items-center rounded-full bg-cyan-electric text-white">
                     <Check className="h-3.5 w-3.5" />
                   </span>
                   {o}

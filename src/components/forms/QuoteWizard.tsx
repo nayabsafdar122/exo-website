@@ -22,7 +22,7 @@ function Chip({ on, children, onClick }: { on: boolean; children: React.ReactNod
       className={cn(
         "rounded-xl border px-4 py-3 text-sm transition-all",
         on
-          ? "border-cyan-electric bg-cyan-electric/15 text-white shadow-[0_0_24px_-8px_rgba(34,225,255,0.8)]"
+          ? "border-cyan-electric bg-cyan-electric/15 text-white shadow-[0_0_24px_-8px_rgba(229,36,47,0.8)]"
           : "border-white/10 text-mist hover:border-cyan-electric/40 hover:text-white",
       )}
     >
@@ -83,8 +83,8 @@ export function QuoteWizard() {
             <div
               className={cn(
                 "grid h-9 w-9 shrink-0 place-items-center rounded-full border text-sm font-bold transition-all duration-500",
-                i < step && "border-cyan-electric bg-cyan-electric text-ink-950",
-                i === step && "border-cyan-electric text-cyan-electric shadow-[0_0_20px_rgba(34,225,255,0.5)]",
+                i < step && "border-cyan-electric bg-cyan-electric text-white",
+                i === step && "border-cyan-electric text-cyan-electric shadow-[0_0_20px_rgba(229,36,47,0.5)]",
                 i > step && "border-white/15 text-mist-dim",
               )}
             >
@@ -143,14 +143,14 @@ export function QuoteWizard() {
                           className={cn(
                             "flex items-center gap-3 rounded-xl border p-4 text-left transition-all",
                             on
-                              ? "border-cyan-electric bg-cyan-electric/10 shadow-[0_0_30px_-10px_rgba(34,225,255,0.8)]"
+                              ? "border-cyan-electric bg-cyan-electric/10 shadow-[0_0_30px_-10px_rgba(229,36,47,0.8)]"
                               : "border-white/10 hover:border-cyan-electric/40",
                           )}
                         >
                           <span
                             className={cn(
                               "grid h-10 w-10 shrink-0 place-items-center rounded-lg transition",
-                              on ? "bg-cyan-electric text-ink-950" : "bg-cyan-electric/10 text-cyan-electric",
+                              on ? "bg-cyan-electric text-white" : "bg-cyan-electric/10 text-cyan-electric",
                             )}
                           >
                             <Icon name={s.icon} className="h-5 w-5" />
@@ -226,7 +226,7 @@ export function QuoteWizard() {
             <button
               type="button"
               onClick={() => go(step + 1)}
-              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-cyan-electric to-aqua px-7 py-3 text-sm font-bold text-ink-950 transition hover:-translate-y-0.5"
+              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-cyan-electric to-aqua px-7 py-3 text-sm font-bold text-white transition hover:-translate-y-0.5"
             >
               Continue <ArrowRight className="h-4 w-4" />
             </button>

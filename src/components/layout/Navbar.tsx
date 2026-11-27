@@ -155,7 +155,7 @@ export function Navbar() {
                                 href={`/services/${s.slug}`}
                                 className="group flex gap-3 rounded-xl p-3 transition hover:bg-cyan-electric/10"
                               >
-                                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg border border-cyan-electric/20 bg-cyan-electric/10 text-cyan-electric transition group-hover:bg-cyan-electric group-hover:text-ink-950">
+                                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg border border-cyan-electric/20 bg-cyan-electric/10 text-cyan-electric transition group-hover:bg-cyan-electric group-hover:text-white">
                                   <Icon name={s.icon} className="h-5 w-5" />
                                 </span>
                                 <span>

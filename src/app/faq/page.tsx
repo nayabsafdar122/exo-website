@@ -30,7 +30,7 @@ export default function FaqPage() {
           <div className="glass flex flex-col items-center gap-4 rounded-2xl p-6 text-center sm:flex-row sm:text-left">
             <Bot className="h-9 w-9 text-cyan-electric" />
             <p className="flex-1 text-mist">Still have questions? Our AI assistant can answer instantly — or connect you with the team.</p>
-            <OpenChatButton className="rounded-full bg-cyan-electric px-6 py-2.5 text-sm font-bold text-ink-950 transition hover:-translate-y-0.5">
+            <OpenChatButton className="rounded-full bg-cyan-electric px-6 py-2.5 text-sm font-bold text-white transition hover:-translate-y-0.5">
               Ask the assistant
             </OpenChatButton>
           </div>
