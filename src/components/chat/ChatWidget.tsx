@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { ArrowUpRight, Bot, RotateCcw, Send, Sparkles, X } from "lucide-react";
 import { Fragment, useCallback, useEffect, useRef, useState } from "react";
 import { LogoMark } from "@/components/ui/Logo";
+import { fallbackReply } from "@/lib/chat-engine";
 import { cn } from "@/lib/utils";
 
 type Msg = { role: "user" | "assistant"; content: string };
@@ -107,6 +108,18 @@ export function ChatWidget() {
     setMsgs([...next, { role: "assistant", content: "" }]);
     setInput("");
     setBusy(true);
+    if (process.env.NEXT_PUBLIC_PREVIEW === "1") {
+      // Static preview: answer with the built-in engine, streamed word by word
+      const reply = fallbackReply(content);
+      let acc = "";
+      for (const part of reply.split(/(\s+)/)) {
+        acc += part;
+        setMsgs([...next, { role: "assistant", content: acc }]);
+        await new Promise((r) => setTimeout(r, 18));
+      }
+      setBusy(false);
+      return;
+    }
     try {
       const res = await fetch("/api/chat", {
         method: "POST",

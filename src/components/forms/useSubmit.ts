@@ -15,6 +15,12 @@ export function useSubmit(type: string) {
     const fd = form instanceof FormData ? form : new FormData(form);
     fd.set("type", type);
     if (extra) for (const [k, v] of Object.entries(extra)) fd.set(k, v);
+    if (process.env.NEXT_PUBLIC_PREVIEW === "1") {
+      // Static preview: simulate a successful submission (nothing is sent or saved)
+      await new Promise((r) => setTimeout(r, 900));
+      setState("success");
+      return true;
+    }
     try {
       const res = await fetch("/api/submit", { method: "POST", body: fd });
       const json = await res.json().catch(() => ({}));

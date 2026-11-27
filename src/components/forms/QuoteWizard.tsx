@@ -2,7 +2,7 @@
 
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowLeft, ArrowRight, Check } from "lucide-react";
-import { useRef, useState } from "react";
+import { useRef, useState, useSyncExternalStore } from "react";
 import { services } from "@/lib/data/services";
 import { Icon } from "@/components/ui/icons";
 import { cn } from "@/lib/utils";
@@ -31,10 +31,20 @@ function Chip({ on, children, onClick }: { on: boolean; children: React.ReactNod
   );
 }
 
-export function QuoteWizard({ preselect }: { preselect?: string }) {
+const noop = () => () => {};
+
+export function QuoteWizard() {
+  // ?service=<title> preselects a service (links from service pages)
+  const fromUrl = useSyncExternalStore(
+    noop,
+    () => new URLSearchParams(window.location.search).get("service") ?? "",
+    () => "",
+  );
+  const preselect = services.some((s) => s.title === fromUrl) ? fromUrl : "";
   const [step, setStep] = useState(0);
   const [dir, setDir] = useState(1);
-  const [picked, setPicked] = useState<string[]>(preselect ? [preselect] : []);
+  const [pickedState, setPicked] = useState<string[] | null>(null);
+  const picked = pickedState ?? (preselect ? [preselect] : []);
   const [stage, setStage] = useState("");
   const [budget, setBudget] = useState("");
   const [timeline, setTimeline] = useState("");
@@ -129,7 +139,7 @@ export function QuoteWizard({ preselect }: { preselect?: string }) {
                         <button
                           type="button"
                           key={s.slug}
-                          onClick={() => setPicked((p) => (on ? p.filter((x) => x !== s.title) : [...p, s.title]))}
+                          onClick={() => setPicked(on ? picked.filter((x) => x !== s.title) : [...picked, s.title])}
                           className={cn(
                             "flex items-center gap-3 rounded-xl border p-4 text-left transition-all",
                             on
