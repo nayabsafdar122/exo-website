@@ -11,13 +11,13 @@ import { ChatWidget } from "@/components/chat/ChatWidget";
 import { ScrollProgress } from "@/components/effects/ScrollProgress";
 
 const inter = localFont({
-  src: "./fonts/inter-latin-wght-normal.woff2",
+  src: "../../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2",
   variable: "--font-inter",
   display: "swap",
   weight: "100 900",
 });
 const grotesk = localFont({
-  src: "./fonts/space-grotesk-latin-wght-normal.woff2",
+  src: "../../node_modules/@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2",
   variable: "--font-grotesk",
   display: "swap",
   weight: "300 700",
