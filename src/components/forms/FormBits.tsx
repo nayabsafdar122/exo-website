@@ -178,7 +178,7 @@ export function SubmitButton({ loading, children, className }: { loading: boolea
       type="submit"
       disabled={loading}
       className={cn(
-        "group relative inline-flex w-full items-center justify-center gap-2 overflow-hidden rounded-xl bg-gradient-to-r from-cyan-electric to-aqua px-6 py-3.5 text-sm font-bold text-white shadow-[0_10px_40px_-10px_rgba(229,36,47,0.7)] transition hover:-translate-y-0.5 disabled:opacity-70",
+        "group relative inline-flex w-full items-center justify-center gap-2 overflow-hidden rounded-xl btn-grad px-6 py-3.5 text-sm font-bold text-white shadow-[0_10px_40px_-10px_rgba(229,36,47,0.7)] transition hover:-translate-y-0.5 disabled:opacity-70",
         className,
       )}
     >

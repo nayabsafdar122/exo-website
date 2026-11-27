@@ -98,20 +98,26 @@ export function AboutCollage() {
 }
 
 /* ───────── Tall service columns ───────── */
+const svcColors = ["#8b5cf6", "#ff8a3d", "#3b82f6", "#14b8a6", "#f59e0b", "#06b6d4", "#ec4899"];
+
 export function ServiceColumns() {
   return (
     <section className="container-x py-20">
       <SectionHeading eyebrow="Our services" title="End-to-end software" highlight="development services" />
       <Stagger className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
-        {services.map((s, i) => (
+        {services.map((s, i) => {
+          const c = svcColors[i % svcColors.length];
+          return (
           <StaggerItem key={s.slug} className={i % 2 === 1 ? "lg:translate-y-8" : ""}>
             <Link
+              style={{ ["--c" as string]: c }}
               href={`/services/${s.slug}`}
-              className="group relative flex h-full min-h-[380px] flex-col overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-b from-ink-800/80 to-ink-950/80 p-8 transition duration-500 hover:-translate-y-2 hover:border-cyan-electric/50 hover:shadow-[0_30px_80px_-30px_rgba(229,36,47,0.5)]"
+              className="group relative flex h-full min-h-[380px] flex-col overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-b from-ink-800/80 to-ink-950/80 p-8 transition duration-500 hover:-translate-y-2 hover:border-[var(--c)] hover:shadow-[0_30px_80px_-30px_var(--c)]"
             >
-              <div className="absolute inset-x-0 bottom-0 h-0 bg-gradient-to-t from-cyan-electric/25 to-transparent transition-all duration-700 group-hover:h-full" />
+              <div className="absolute inset-x-0 bottom-0 h-0 bg-gradient-to-t from-[color-mix(in_srgb,var(--c)_30%,transparent)] to-transparent transition-all duration-700 group-hover:h-full" />
+              <div className="absolute inset-x-0 top-0 h-1" style={{ background: c }} />
               <div className="relative flex items-center justify-between">
-                <span className="grid h-14 w-14 place-items-center rounded-2xl border border-cyan-electric/30 bg-cyan-electric/10 text-cyan-electric transition duration-500 group-hover:rotate-6 group-hover:bg-cyan-electric group-hover:text-white">
+                <span className="grid h-14 w-14 place-items-center rounded-2xl text-white shadow-lg transition duration-500 group-hover:scale-110 group-hover:rotate-6" style={{ background: `linear-gradient(135deg, ${c}, ${c}99)`, boxShadow: `0 10px 30px -8px ${c}` }}>
                   <Icon name={s.icon} className="h-7 w-7" />
                 </span>
                 <span className="font-display text-5xl font-bold text-transparent [-webkit-text-stroke:1px_rgba(255,107,116,0.35)]">0{i + 1}</span>
@@ -119,20 +125,21 @@ export function ServiceColumns() {
               <h3 className="relative mt-8 font-display text-2xl leading-tight font-bold">{s.title}</h3>
               <ul className="relative mt-4 space-y-1.5 text-sm text-mist">
                 {s.features.slice(0, 4).map((f) => (
-                  <li key={f.title} className="flex items-start gap-2"><span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-cyan-electric" />{f.title}</li>
+                  <li key={f.title} className="flex items-start gap-2"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full" style={{ background: c }} />{f.title}</li>
                 ))}
               </ul>
               <div className="flex-1" />
-              <span className="relative mt-8 inline-flex items-center gap-2 font-semibold text-cyan-electric">
+              <span className="relative mt-8 inline-flex items-center gap-2 font-semibold" style={{ color: c }}>
                 View <ArrowUpRight className="h-4 w-4 transition group-hover:translate-x-1 group-hover:-translate-y-1" />
               </span>
             </Link>
           </StaggerItem>
-        ))}
+          );
+        })}
         <StaggerItem className="lg:translate-y-8">
           <Link
             href="/quote"
-            className="group flex h-full min-h-[380px] flex-col justify-between rounded-3xl bg-gradient-to-br from-cyan-electric to-aqua p-8 text-white transition duration-500 hover:-translate-y-2"
+            className="group btn-grad flex h-full min-h-[380px] flex-col justify-between rounded-3xl p-8 text-white transition duration-500 hover:-translate-y-2"
           >
             <span className="font-display text-sm font-bold tracking-[0.2em] uppercase opacity-80">Need something custom?</span>
             <div>
@@ -163,10 +170,13 @@ export function WhyUs() {
     <section className="container-x py-20">
       <SectionHeading eyebrow="Why choose us" title="Values that set" highlight="EXO apart" />
       <Stagger className="mt-14 grid gap-5 md:grid-cols-3">
-        {items.map(({ Icon: I, title, text }) => (
+        {items.map(({ Icon: I, title, text }, k) => (
           <StaggerItem key={title}>
             <SpotlightCard className="h-full p-8 text-center">
-              <span className="mx-auto grid h-20 w-20 place-items-center rounded-full bg-gradient-to-br from-cyan-electric to-aqua text-white shadow-[0_0_40px_-6px_rgba(229,36,47,0.7)]">
+              <span
+                className="mx-auto grid h-20 w-20 place-items-center rounded-full text-white"
+                style={{ background: ["linear-gradient(135deg,#8b5cf6,#ec4899)", "linear-gradient(135deg,#ff3b47,#ff8a3d)", "linear-gradient(135deg,#06b6d4,#3b82f6)"][k], boxShadow: `0 0 40px -6px ${["#a855f7", "#ff6a3d", "#22d3ee"][k]}` }}
+              >
                 <I className="h-9 w-9" />
               </span>
               <h3 className="mt-6 font-display text-2xl font-bold">{title}</h3>

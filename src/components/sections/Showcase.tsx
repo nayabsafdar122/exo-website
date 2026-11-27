@@ -213,11 +213,11 @@ export function StatsPanels() {
   return (
     <section className="bg-black">
       <div className="container-x grid gap-10 py-16 sm:grid-cols-2 lg:grid-cols-4">
-        {stats.map((r) => (
+        {stats.map((r, k) => (
           <Reveal key={r.label.join(" ")}>
             <div className="flex items-start gap-3">
               <Counter to={r.v} suffix={r.s} className="font-display text-6xl leading-none font-bold text-white lg:text-7xl" />
-              <span className="mt-1 font-display text-sm leading-tight font-bold tracking-wide text-[#ff8a80] uppercase">
+              <span className="mt-1 font-display text-sm leading-tight font-bold tracking-wide uppercase" style={{ color: ["#ff6b74", "#ffb347", "#a78bfa", "#22d3ee"][k] }}>
                 {r.label[0]}
                 <br />
                 {r.label[1]}

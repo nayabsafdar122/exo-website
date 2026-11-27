@@ -91,7 +91,7 @@ body {
   }
 
   .text-gradient {
-    background: linear-gradient(100deg, #ff3b47 0%, #ff7a82 35%, #e5242f 70%, #ff3b47 100%);
+    background: linear-gradient(100deg, #ff3b47 0%, #ff8a3d 22%, #ffc53d 40%, #ff4d8d 62%, #8b5cf6 82%, #ff3b47 100%);
     background-size: 200% auto;
     -webkit-background-clip: text;
     background-clip: text;
@@ -114,6 +114,9 @@ body {
   }
 
   .eyebrow {
+    background-image: linear-gradient(90deg, rgba(229, 36, 47, 0.14), rgba(139, 92, 246, 0.14));
+    border-color: rgba(255, 138, 61, 0.35) !important;
+    color: #ffb37a !important;
     @apply inline-flex items-center gap-2 rounded-full border border-cyan-electric/25 bg-cyan-electric/5 px-3.5 py-1.5 text-[11px] font-semibold tracking-[0.22em] text-cyan-soft uppercase;
   }
 
@@ -151,6 +154,15 @@ body {
   .prose-exo li::marker { color: #e5242f; }
   .prose-exo strong { @apply text-white; }
   .prose-exo a { @apply text-cyan-electric underline-offset-4 hover:underline; }
+}
+
+.btn-grad {
+  background-image: linear-gradient(110deg, #e5242f 0%, #ff4d6d 45%, #ff8a3d 100%);
+  background-size: 160% 100%;
+  transition: background-position 0.5s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+.btn-grad:hover {
+  background-position: 100% 0;
 }
 
 @media (prefers-reduced-motion: reduce) {
