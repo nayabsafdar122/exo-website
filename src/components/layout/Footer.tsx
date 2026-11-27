@@ -51,7 +51,8 @@ export function Footer() {
               <Clock className="h-4 w-4 text-cyan-electric" /> {site.workingHours}
             </li>
           </ul>
-          <SocialLinks className="mt-6 [&_svg]:h-4 [&_svg]:w-4" />
+          <p className="mt-7 text-xs font-semibold tracking-[0.2em] text-white/60 uppercase">Follow us</p>
+          <SocialLinks brand className="mt-3" />
         </div>
 
         <FooterCol title="Services" links={services.map((s) => ({ label: s.title.replace(" & Machine Learning", " & ML"), href: `/services/${s.slug}` }))} className="lg:col-span-3" />

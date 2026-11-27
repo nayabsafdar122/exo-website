@@ -417,3 +417,72 @@ export const internshipProgram = [
   { title: "Certificate & reference", text: "Completion certificate and recommendation for strong performers." },
   { title: "Path to full-time", text: "Top interns are offered full-time roles at EXO." },
 ];
+
+/* ───────────────────────── Real delivered work (live projects) ───────────────────────── */
+export type Work = {
+  slug: string;
+  name: string;
+  category: string;
+  summary: string;
+  features: string[];
+  stack: string[];
+  image: string;
+  live?: string;
+  code?: string;
+};
+
+export const work: Work[] = [
+  {
+    slug: "lumen-store",
+    name: "Lumen — Full E-commerce Store",
+    category: "E-commerce",
+    summary: "A complete online store with a polished storefront and a production-ready REST API — search, filters, reviews, wishlist, checkout with promo codes and an admin dashboard.",
+    features: ["~150 products with instant search", "Cart, wishlist & promo-code checkout", "Reviews, ratings & order tracking", "Admin dashboard with revenue charts"],
+    stack: ["Node.js", "Express", "Sequelize", "PostgreSQL"],
+    image: "/work/lumen.jpg",
+    live: "https://lumen-store-wheat.vercel.app",
+    code: "https://github.com/nayabsafdar122/lumen-store",
+  },
+  {
+    slug: "ledgerlens",
+    name: "LedgerLens — AI Invoice Extraction",
+    category: "AI · Automation",
+    summary: "Turns invoices, receipts and scanned bills into clean, validated accounting data — reads PDFs and phone photos, checks the math, catches duplicates and exports to Excel.",
+    features: ["In-browser OCR for photos & scans", "Key fields & line-item extraction", "Confidence scores & validation", "GL coding and Excel export"],
+    stack: ["React", "FastAPI", "scikit-learn", "Tesseract.js"],
+    image: "/work/ledgerlens.jpg",
+    live: "https://ledgerlens-delta.vercel.app",
+    code: "https://github.com/nayabsafdar122/ledgerlens",
+  },
+  {
+    slug: "terrasight",
+    name: "TerraSight — AI Geospatial Intelligence",
+    category: "AI · Data Science",
+    summary: "A full-stack AI platform that predicts wildfire risk on an interactive map, with climate scenario simulation, hotspot detection and response planning.",
+    features: ["ML risk map over 19,000 km²", "Climate what-if simulator", "Hotspot clustering (DBSCAN)", "Explainable site assessments"],
+    stack: ["React", "Leaflet", "FastAPI", "scikit-learn"],
+    image: "/work/terrasight.jpg",
+    live: "https://terrasight-lovat.vercel.app",
+    code: "https://github.com/nayabsafdar122/terrasight",
+  },
+  {
+    slug: "forecast-studio",
+    name: "Forecast Studio — Time-Series Forecasting",
+    category: "Data Science",
+    summary: "An interactive forecasting dashboard: three models compete on a backtest and the most accurate one produces the forecast, with uncertainty bands and CSV export.",
+    features: ["Upload any CSV", "3-model backtest leaderboard", "90% uncertainty band", "Trend & seasonality views"],
+    stack: ["Python", "Streamlit", "scikit-learn", "Plotly"],
+    image: "/work/forecast.jpg",
+    code: "https://github.com/nayabsafdar122/forecast-studio",
+  },
+  {
+    slug: "support-chatbot",
+    name: "AI Customer Support Chatbot",
+    category: "AI Chatbot",
+    summary: "A Claude-powered support chatbot for business websites with a secure server-side API and an editable knowledge base of hours, prices, FAQs and policies.",
+    features: ["Claude (Anthropic) AI", "API key kept server-side", "Custom business knowledge", "One-click Netlify deploy"],
+    stack: ["JavaScript", "Netlify Functions", "Claude API"],
+    image: "/work/support.jpg",
+    code: "https://github.com/nayabsafdar122/support-chatbot",
+  },
+];

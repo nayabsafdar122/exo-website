@@ -5,6 +5,7 @@ import { CTASection, PostCard, SmarterBand } from "@/components/sections/Shared"
 import { WhatWeBuild, StatsPanels } from "@/components/sections/Showcase";
 import { AboutCollage, AIApproach, LeadSection, ServiceColumns, TechLogoWall, WhyUs } from "@/components/sections/HomeBlocks";
 import { TeamShowcase } from "@/components/sections/Team";
+import { WorkGrid } from "@/components/sections/WorkGrid";
 import { BgVideo } from "@/components/effects/BgVideo";
 import { IndustryList } from "@/components/sections/IndustryList";
 import { ProductShowcase } from "@/components/sections/ProductShowcase";
@@ -57,6 +58,17 @@ export default function Home() {
         </div>
         <Reveal className="mt-4 mb-10 text-center">
           <ButtonLink href="/portfolio" variant="outline">Explore Our Work</ButtonLink>
+        </Reveal>
+      </section>
+
+      {/* ── Live projects ── */}
+      <section className="container-x py-20">
+        <SectionHeading eyebrow="Live projects" title="Real products, built and" highlight="running today" text="Open them, click around, try them — this is the quality we deliver." />
+        <div className="mt-14">
+          <WorkGrid limit={3} />
+        </div>
+        <Reveal className="mt-10 text-center">
+          <ButtonLink href="/products" variant="outline">See All Projects</ButtonLink>
         </Reveal>
       </section>
 
@@ -167,7 +179,7 @@ export default function Home() {
           </Reveal>
         </div>
         <Stagger className="mt-12 grid gap-6 md:grid-cols-3">
-          {posts.map((p, i) => (
+          {posts.slice(0, 3).map((p, i) => (
             <StaggerItem key={p.slug}>
               <PostCard post={p} i={i} />
             </StaggerItem>

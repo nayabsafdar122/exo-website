@@ -54,7 +54,7 @@ export default function ContactPage() {
             <div className="glass space-y-3 rounded-2xl p-5 text-sm text-mist">
               <p className="flex items-center gap-3"><MapPin className="h-4 w-4 text-cyan-electric" /> {site.address ?? `${site.hq} — office address coming soon`}</p>
               <p className="flex items-center gap-3"><Clock className="h-4 w-4 text-cyan-electric" /> {site.workingHours}</p>
-              <SocialLinks className="pt-2 [&_svg]:h-4 [&_svg]:w-4" />
+              <SocialLinks brand className="pt-2" />
             </div>
           </Reveal>
           <Reveal>

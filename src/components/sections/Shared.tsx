@@ -275,28 +275,48 @@ export function CTASection({
 }
 
 /* ───────── Blog card ───────── */
-export function PostCard({ post, i = 0 }: { post: Post; i?: number }) {
-  const hues = ["from-cyan-electric/30", "from-aqua/30", "from-cyan-soft/25"];
+const catColor: Record<string, string> = {
+  "Artificial Intelligence": "#7c6cf0",
+  "Web Development": "#3b82f6",
+  Automation: "#e5242f",
+  "Data & Analytics": "#f59e0b",
+  "Digital Marketing": "#ec4899",
+};
+
+export function PostCard({ post, i = 0, large = false }: { post: Post; i?: number; large?: boolean }) {
+  const c = catColor[post.category] ?? "#e5242f";
   return (
-    <SpotlightCard className="h-full" tilt={false}>
-      <Link href={`/blog/${post.slug}`} className="flex h-full flex-col">
-        <div className={`relative h-44 overflow-hidden bg-gradient-to-br ${hues[i % 3]} via-ink-800 to-ink-900`}>
-          <div className="grid-bg absolute inset-0 opacity-60" />
-          <div className="absolute -right-10 -bottom-10 h-40 w-40 rounded-full border border-cyan-electric/30 transition duration-700 group-hover/spot:scale-125" />
-          <div className="absolute -right-2 -bottom-2 h-24 w-24 rounded-full border border-cyan-electric/40 transition duration-700 group-hover/spot:scale-125" />
-          <span className="absolute top-4 left-4 rounded-full bg-ink-950/70 px-3 py-1 text-xs font-semibold text-cyan-soft backdrop-blur">{post.category}</span>
-        </div>
-        <div className="flex flex-1 flex-col p-6">
-          <p className="text-xs text-mist-dim">
-            {formatDate(post.date)} · {post.readMins} min read
-          </p>
-          <h3 className="mt-3 font-display text-lg leading-snug font-bold transition group-hover/spot:text-cyan-soft">{post.title}</h3>
-          <p className="mt-3 line-clamp-3 flex-1 text-sm text-mist">{post.excerpt}</p>
-          <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-cyan-electric">
-            Read article <ArrowUpRight className="h-4 w-4" />
-          </span>
-        </div>
-      </Link>
-    </SpotlightCard>
+    <Link
+      href={`/blog/${post.slug}`}
+      className={`group relative flex h-full overflow-hidden rounded-3xl border border-white/10 bg-ink-800 transition duration-500 hover:-translate-y-1.5 hover:border-white/25 hover:shadow-[0_30px_80px_-30px_rgba(229,36,47,0.55)] ${large ? "flex-col lg:flex-row" : "flex-col"}`}
+    >
+      <div className={`relative overflow-hidden ${large ? "aspect-[16/10] lg:aspect-auto lg:w-[55%]" : "aspect-[16/11]"}`}>
+        <Image
+          src={post.image}
+          alt={post.title}
+          fill
+          priority={large || i === 0}
+          sizes={large ? "(min-width: 1024px) 50vw, 100vw" : "(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"}
+          className="object-cover transition duration-700 group-hover:scale-110"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent" />
+        <span className="absolute top-4 left-4 rounded-full px-3 py-1 text-xs font-bold text-white shadow-lg" style={{ background: c }}>
+          {post.category}
+        </span>
+        <span className="absolute right-4 bottom-4 rounded-full bg-black/60 px-3 py-1 text-xs text-white backdrop-blur">{post.readMins} min read</span>
+      </div>
+      <div className={`flex flex-1 flex-col ${large ? "p-8 lg:p-10" : "p-6"}`}>
+        <p className="flex items-center gap-2 text-xs text-mist-dim">
+          <span className="h-1.5 w-1.5 rounded-full" style={{ background: c }} />
+          {formatDate(post.date)} · {post.author}
+        </p>
+        <h3 className={`mt-3 font-display leading-snug font-bold transition group-hover:text-cyan-soft ${large ? "text-2xl sm:text-3xl" : "text-lg"}`}>{post.title}</h3>
+        <p className={`mt-3 flex-1 text-mist ${large ? "text-base" : "line-clamp-3 text-sm"}`}>{post.excerpt}</p>
+        <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold" style={{ color: c }}>
+          Read article <ArrowUpRight className="h-4 w-4 transition group-hover:translate-x-1 group-hover:-translate-y-1" />
+        </span>
+      </div>
+      <span className="absolute inset-x-0 bottom-0 h-1 origin-left scale-x-0 transition-transform duration-500 group-hover:scale-x-100" style={{ background: c }} />
+    </Link>
   );
 }

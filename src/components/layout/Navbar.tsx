@@ -39,7 +39,14 @@ export function TopBar() {
   );
 }
 
-export function SocialLinks({ className }: { className?: string }) {
+const brandStyle: Record<string, React.CSSProperties> = {
+  Facebook: { background: "#1877F2" },
+  Instagram: { background: "radial-gradient(circle at 30% 107%, #fdf497 0%, #fd5949 45%, #d6249f 60%, #285AEB 90%)" },
+  TikTok: { background: "#000", boxShadow: "-2px -2px 0 #25F4EE inset, 2px 2px 0 #FE2C55 inset" },
+  LinkedIn: { background: "#0A66C2" },
+};
+
+export function SocialLinks({ className, brand }: { className?: string; brand?: boolean }) {
   const items = [
     { href: site.social.facebook, Icon: FacebookIcon, label: "Facebook" },
     { href: site.social.instagram, Icon: InstagramIcon, label: "Instagram" },
@@ -48,18 +55,32 @@ export function SocialLinks({ className }: { className?: string }) {
   ].filter((i) => i.href);
   return (
     <div className={cn("flex items-center gap-3", className)}>
-      {items.map(({ href, Icon: I, label }) => (
-        <a
-          key={label}
-          href={href}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={label}
-          className="text-mist transition hover:-translate-y-0.5 hover:text-cyan-electric"
-        >
-          <I className="h-3.5 w-3.5" />
-        </a>
-      ))}
+      {items.map(({ href, Icon: I, label }) =>
+        brand ? (
+          <a
+            key={label}
+            href={href}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={label}
+            style={brandStyle[label]}
+            className="grid h-11 w-11 place-items-center rounded-xl text-white shadow-lg transition hover:-translate-y-1 hover:scale-105"
+          >
+            <I className="h-5 w-5" />
+          </a>
+        ) : (
+          <a
+            key={label}
+            href={href}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={label}
+            className="text-mist transition hover:-translate-y-0.5 hover:text-cyan-electric"
+          >
+            <I className="h-4 w-4" />
+          </a>
+        ),
+      )}
     </div>
   );
 }
@@ -258,7 +279,7 @@ export function Navbar() {
                 >
                   <WhatsAppIcon className="h-4 w-4 text-cyan-electric" /> {site.whatsapp.display}
                 </a>
-                <SocialLinks className="justify-center" />
+                <SocialLinks brand className="justify-center" />
               </div>
             </motion.aside>
           </motion.div>

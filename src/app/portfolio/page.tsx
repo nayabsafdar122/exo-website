@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { CTASection, PageHero } from "@/components/sections/Shared";
 import { PortfolioGrid } from "@/components/sections/PortfolioGrid";
 import { Testimonials } from "@/components/sections/Testimonials";
+import { WorkGrid } from "@/components/sections/WorkGrid";
 import { SectionHeading } from "@/components/effects/Reveal";
 
 export const metadata: Metadata = {
@@ -20,6 +21,14 @@ export default function PortfolioPage() {
         text="Case studies, product demonstrations and technology experiments — problems solved and results achieved."
       />
       <section className="container-x py-12">
+        <SectionHeading eyebrow="Live projects" title="Delivered &" highlight="running today" />
+        <div className="mt-12">
+          <WorkGrid />
+        </div>
+      </section>
+      <section className="container-x py-12">
+        <SectionHeading eyebrow="Case studies" title="Solutions we" highlight="design & deliver" />
+        <div className="mt-10" />
         <PortfolioGrid />
       </section>
       <section className="container-x py-20">

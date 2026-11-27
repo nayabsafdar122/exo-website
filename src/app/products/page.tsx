@@ -3,6 +3,7 @@ import Image from "next/image";
 import { Beaker, FlaskConical, Lightbulb, Microscope, Rocket } from "lucide-react";
 import { CTASection, PageHero } from "@/components/sections/Shared";
 import { ProductShowcase } from "@/components/sections/ProductShowcase";
+import { WorkGrid } from "@/components/sections/WorkGrid";
 import { Reveal, SampleTag, SectionHeading, SpotlightCard, Stagger, StaggerItem } from "@/components/effects/Reveal";
 import { ButtonLink } from "@/components/ui/Button";
 import { products } from "@/lib/data/content";
@@ -34,6 +35,13 @@ export default function ProductsPage() {
         <Reveal>
           <ProductShowcase />
         </Reveal>
+      </section>
+
+      <section className="container-x py-16">
+        <SectionHeading eyebrow="Delivered projects" title="Live projects built by" highlight="our team" text="Real, working software you can open and try — from e-commerce to AI document extraction and geospatial intelligence." />
+        <div className="mt-12">
+          <WorkGrid />
+        </div>
       </section>
 
       <section className="container-x py-16">

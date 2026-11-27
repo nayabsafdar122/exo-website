@@ -8,10 +8,57 @@ export type Post = {
   date: string; // ISO
   readMins: number;
   author: string;
+  image: string;
   body: Block[];
 };
 
 export const posts: Post[] = [
+  {
+    slug: "power-bi-in-60-seconds",
+    title: "Power BI in 60 Seconds: Turning Business Data into Decisions",
+    excerpt:
+      "What Power BI is, what it can show you, and how live dashboards help owners and managers make faster, smarter decisions.",
+    category: "Data & Analytics",
+    date: "2026-11-25",
+    readMins: 4,
+    author: "EXO Team",
+    image: "/blog/digital-city.jpg",
+    body: [
+      { type: "p", text: "Every business already has the data it needs to grow — it's just scattered across spreadsheets, accounting tools, CRMs and online stores. Power BI brings it together into one live picture." },
+      { type: "h2", text: "What is Power BI?" },
+      { type: "p", text: "Power BI is Microsoft's business intelligence platform. It connects to your data sources, cleans and models the data, and turns it into interactive dashboards that refresh automatically." },
+      { type: "h2", text: "What can a dashboard show you?" },
+      { type: "ul", items: ["Sales and revenue by day, product, branch or region", "Which marketing campaigns actually bring customers", "Stock levels, slow movers and re-order alerts", "Cash flow, expenses and profit margins", "Team performance and KPIs in real time"] },
+      { type: "h2", text: "Why it matters" },
+      { type: "p", text: "Instead of waiting for month-end reports, managers see what's happening now and can act the same day. Add predictive analytics and you can forecast demand and revenue before it happens." },
+      { type: "p", text: "EXO designs Power BI and custom dashboards, builds the data pipelines behind them, and trains your team to use them." },
+    ],
+  },
+  {
+    slug: "strategic-digital-marketing-plan",
+    title: "A Strategic Digital Marketing Plan: Social, Branding & Paid Ads",
+    excerpt:
+      "The five building blocks of a marketing plan that actually grows a business — and how to make them work together.",
+    category: "Digital Marketing",
+    date: "2026-11-15",
+    readMins: 5,
+    author: "EXO Team",
+    image: "/blog/marketing.jpg",
+    body: [
+      { type: "p", text: "Random posts and occasional ads rarely move the needle. Growth comes from a plan where every channel supports the others." },
+      { type: "h3", text: "1. Strategy & positioning" },
+      { type: "p", text: "Define who you serve, what problem you solve and why you're different. Everything else builds on this." },
+      { type: "h3", text: "2. Branding & identity" },
+      { type: "p", text: "A consistent logo, colours, tone and visual style make you recognisable and trustworthy across every touchpoint." },
+      { type: "h3", text: "3. Content creation" },
+      { type: "p", text: "Helpful posts, reels, case studies and articles that answer your customers' questions and show your expertise." },
+      { type: "h3", text: "4. Social media management" },
+      { type: "p", text: "A content calendar, community engagement and analytics so your audience grows month after month." },
+      { type: "h3", text: "5. Paid ads management" },
+      { type: "p", text: "Targeted Google, Meta and TikTok campaigns that turn attention into leads — measured and optimised weekly." },
+      { type: "p", text: "EXO's digital marketing team plans and runs all five, connected to your website and CRM so every lead is tracked." },
+    ],
+  },
   {
     slug: "ai-chatbots-for-business-2026",
     title: "How AI Chatbots Turn Website Visitors into Customers",
@@ -21,6 +68,7 @@ export const posts: Post[] = [
     date: "2026-11-20",
     readMins: 5,
     author: "EXO Team",
+    image: "/blog/ai-solutions.jpg",
     body: [
       { type: "p", text: "Most visitors leave a website within seconds if they can't find what they need. An AI assistant changes that by giving every visitor an instant, accurate answer — at any hour, in any time zone." },
       { type: "h2", text: "Beyond scripted FAQ bots" },
@@ -41,6 +89,7 @@ export const posts: Post[] = [
     date: "2026-11-06",
     readMins: 6,
     author: "EXO Team",
+    image: "/blog/mobile.jpg",
     body: [
       { type: "p", text: "Your first technology choices shape how fast you ship, how much you spend and who you can hire. The goal isn't the trendiest stack — it's the one that lets you learn from customers fastest." },
       { type: "h2", text: "Principles we follow" },
@@ -60,6 +109,7 @@ export const posts: Post[] = [
     date: "2026-10-22",
     readMins: 4,
     author: "EXO Team",
+    image: "/products/flow.jpg",
     body: [
       { type: "p", text: "Automation works best when it starts small and targets the most repetitive tasks. Here are five quick wins we implement for clients again and again." },
       { type: "h3", text: "1. Lead capture to CRM" },

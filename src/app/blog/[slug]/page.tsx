@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
@@ -43,6 +44,12 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
       <PageHero eyebrow={post.category} title={post.title} text={`${formatDate(post.date)} · ${post.readMins} min read · ${post.author}`} />
       <article className="container-x py-8">
         <Reveal>
+          <div className="relative mx-auto mb-8 aspect-[16/8] max-w-4xl overflow-hidden rounded-[28px] border border-white/10">
+            <Image src={post.image} alt={post.title} fill priority sizes="(min-width: 1024px) 900px, 100vw" className="object-cover" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
+          </div>
+        </Reveal>
+        <Reveal>
           <div className="glass prose-exo mx-auto max-w-3xl rounded-[28px] p-7 sm:p-12">
             <p className="!text-lg !text-white/90">{post.excerpt}</p>
             {post.body.map((b, i) => {
@@ -68,7 +75,7 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
       <section className="container-x py-12">
         <h2 className="font-display text-2xl font-bold">Keep reading</h2>
         <div className="mt-6 grid gap-6 md:grid-cols-2">
-          {more.map((p, i) => (
+          {more.slice(0, 2).map((p, i) => (
             <PostCard key={p.slug} post={p} i={i + 1} />
           ))}
         </div>
