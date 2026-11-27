@@ -268,7 +268,7 @@ export const team: TeamMember[] = [
   { name: "", role: "Team Member", bio: "Part of the EXO team building intelligent products.", photo: "/team/member-1.jpg", linkedin: "#" },
   { name: "", role: "Team Member", bio: "Part of the EXO team building intelligent products.", photo: "/team/member-3.jpg", linkedin: "#" },
   { name: "", role: "Team Member", bio: "Part of the EXO team building intelligent products.", photo: "/team/member-4.jpg", linkedin: "#" },
-  { name: "", role: "Team Member", bio: "Part of the EXO team building intelligent products.", photo: "/team/member-2.jpg", linkedin: "#" },
+  { name: "Nayab Safdar", role: "AI/ML Expert", bio: "AI/ML expert focused on AI security and fintech security.", photo: "/team/nayab.jpg", linkedin: "#" },
 ];
 
 /* ───────────────────────── Values ───────────────────────── */
