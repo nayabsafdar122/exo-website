@@ -9,6 +9,7 @@ import { Footer } from "@/components/layout/Footer";
 import { FloatingActions } from "@/components/layout/FloatingActions";
 import { ChatWidget } from "@/components/chat/ChatWidget";
 import { ScrollProgress } from "@/components/effects/ScrollProgress";
+import { ExitIntent } from "@/components/sections/ExitIntent";
 
 const inter = localFont({
   src: "../../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2",
@@ -90,6 +91,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Footer />
         <FloatingActions />
         <ChatWidget />
+        <ExitIntent />
         <Analytics />
       </body>
     </html>

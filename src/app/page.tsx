@@ -1,11 +1,12 @@
 import Link from "next/link";
-import { ArrowUpRight, Check, GraduationCap, Rocket, Users } from "lucide-react";
+import { ArrowUpRight, GraduationCap, Rocket, Users } from "lucide-react";
 import { Hero } from "@/components/sections/Hero";
-import { CTASection, OrbitVisual, PostCard, ServicesGrid, SmarterBand, StatsBar, TechMarquee } from "@/components/sections/Shared";
+import { CTASection, PostCard, SmarterBand } from "@/components/sections/Shared";
+import { AboutCollage, BigStats, LeadSection, ServiceColumns, TechLogoWall, WhyUs } from "@/components/sections/HomeBlocks";
+import { IndustryList } from "@/components/sections/IndustryList";
 import { ProductShowcase } from "@/components/sections/ProductShowcase";
 import { DeliveryPath } from "@/components/sections/DeliveryPath";
 import { PortfolioDeck } from "@/components/sections/PortfolioDeck";
-import { IndustryTabs } from "@/components/sections/IndustryTabs";
 import { Testimonials } from "@/components/sections/Testimonials";
 import { Constellation } from "@/components/effects/Constellation";
 import { Reveal, SectionHeading, Stagger, StaggerItem } from "@/components/effects/Reveal";
@@ -14,82 +15,54 @@ import { ButtonLink } from "@/components/ui/Button";
 import { faqs, internshipProgram } from "@/lib/data/content";
 import { posts } from "@/lib/data/posts";
 
-const principles = [
-  "AI-first engineering in every product we ship",
-  "Transparent sprints, pricing and communication",
-  "Security and quality built in from day one",
-  "Long-term partnership after launch",
-  "Global standards, competitive delivery",
-];
-
 export default function Home() {
   return (
     <>
       <Hero />
-      <StatsBar />
-      <TechMarquee />
+      <TechLogoWall />
+      <AboutCollage />
+      <ServiceColumns />
+      <WhyUs />
 
-      {/* ── About intro ── */}
-      <section className="container-x grid items-center gap-16 py-20 lg:grid-cols-2">
-        <div>
-          <SectionHeading
-            align="left"
-            eyebrow="Who we are"
-            title="More than a software house —"
-            highlight="an innovation company."
-            text="Exor-Innovation (EXO) combines AI research, product engineering and design under one roof. We help startups and enterprises turn bold ideas into intelligent digital products — and we build our own products too."
-          />
-          <Stagger className="mt-8 space-y-3">
-            {principles.map((p) => (
-              <StaggerItem key={p}>
-                <div className="flex items-center gap-3">
-                  <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-cyan-electric/15 text-cyan-electric">
-                    <Check className="h-3.5 w-3.5" />
-                  </span>
-                  <span className="text-white/90">{p}</span>
-                </div>
-              </StaggerItem>
-            ))}
-          </Stagger>
-          <Reveal className="mt-10 flex flex-wrap gap-4">
-            <ButtonLink href="/about">Discover EXO</ButtonLink>
-            <ButtonLink href="/contact" variant="ghost">Contact us</ButtonLink>
-          </Reveal>
-        </div>
-        <Reveal delay={0.2}>
-          <OrbitVisual />
-        </Reveal>
-      </section>
-
-      {/* ── Services ── */}
+      {/* ── Global reach ── */}
       <section className="container-x py-20">
         <SectionHeading
-          eyebrow="What we do"
-          title="End-to-end technology"
-          highlight="services"
-          text="Six specialised practices, one accountable team — from strategy and design to engineering, launch and growth."
+          eyebrow="Trusted globally"
+          title="EXO is trusted to deliver"
+          highlight="excellence worldwide."
+          text="We partner with businesses across five markets, collaborating across time zones with clear communication and overlapping hours."
         />
         <div className="mt-14">
-          <ServicesGrid />
+          <Constellation />
         </div>
-        <Reveal className="mt-10 text-center">
-          <ButtonLink href="/services" variant="outline">View All Services</ButtonLink>
-        </Reveal>
       </section>
+
+      <BigStats />
 
       <SmarterBand />
 
-      {/* ── Products ── */}
-      <section className="container-x py-24">
+      {/* ── Portfolio deck ── */}
+      <section className="container-x pt-20">
         <SectionHeading
-          eyebrow="Products & Innovation"
-          title="Our own"
-          highlight="products"
-          text="Beyond client work, our R&D lab builds products that solve real problems for businesses and their customers."
+          eyebrow="Our Portfolio"
+          title="Solutions we design &"
+          highlight="deliver"
+          text="Explore the kind of solutions we design and deliver across industries."
         />
-        <Reveal className="mt-14">
-          <ProductShowcase />
+        <div className="mt-6">
+          <PortfolioDeck />
+        </div>
+        <Reveal className="mt-4 mb-10 text-center">
+          <ButtonLink href="/portfolio" variant="outline">Explore Our Work</ButtonLink>
         </Reveal>
+      </section>
+
+      {/* ── Testimonials ── */}
+      <section className="container-x py-20">
+        <SectionHeading eyebrow="Testimonials" title="What our clients" highlight="say" />
+        <div className="mt-14">
+          <Testimonials />
+        </div>
       </section>
 
       {/* ── Delivery framework ── */}
@@ -109,48 +82,24 @@ export default function Home() {
         <DeliveryPath />
       </section>
 
-      {/* ── Portfolio deck ── */}
-      <section className="container-x pt-20">
+      {/* ── Products ── */}
+      <section className="container-x py-24">
         <SectionHeading
-          eyebrow="Our Portfolio"
-          title="Solutions we design &"
-          highlight="deliver"
-          text="Explore the kind of solutions we design and deliver across industries."
+          eyebrow="Products & Innovation"
+          title="What we"
+          highlight="build"
+          text="Beyond client work, our R&D lab builds products that solve real problems for businesses and their customers."
         />
-        <div className="mt-6">
-          <PortfolioDeck />
-        </div>
-        <Reveal className="mt-4 mb-10 text-center">
-          <ButtonLink href="/portfolio" variant="outline">Explore Our Work</ButtonLink>
+        <Reveal className="mt-14">
+          <ProductShowcase />
         </Reveal>
       </section>
 
       {/* ── Industries ── */}
       <section className="container-x py-20">
-        <SectionHeading eyebrow="Industries" title="Solutions across every" highlight="major sector" />
+        <SectionHeading eyebrow="Industries we serve" title="Delivering solutions across" highlight="every major sector" />
         <div className="mt-14">
-          <IndustryTabs />
-        </div>
-      </section>
-
-      {/* ── Global reach ── */}
-      <section className="container-x py-20">
-        <SectionHeading
-          eyebrow="Global reach"
-          title="Built in Pakistan."
-          highlight="Delivered worldwide."
-          text="We partner with businesses across five markets, collaborating across time zones with clear communication and overlapping hours."
-        />
-        <div className="mt-14">
-          <Constellation />
-        </div>
-      </section>
-
-      {/* ── Testimonials ── */}
-      <section className="container-x py-20">
-        <SectionHeading eyebrow="Testimonials" title="What our clients" highlight="say" />
-        <div className="mt-14">
-          <Testimonials />
+          <IndustryList />
         </div>
       </section>
 
@@ -230,6 +179,7 @@ export default function Home() {
         </Reveal>
       </section>
 
+      <LeadSection />
       <CTASection />
     </>
   );

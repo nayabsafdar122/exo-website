@@ -1,15 +1,35 @@
 "use client";
 
 import { AnimatePresence, motion, useMotionValue, useSpring, useTransform } from "motion/react";
-import { Bot, CalendarDays, Sparkles } from "lucide-react";
+import { Sparkles } from "lucide-react";
 import { useEffect, useState } from "react";
 import { ParticleField } from "@/components/effects/ParticleField";
+import { Counter } from "@/components/effects/Reveal";
 import { ButtonLink } from "@/components/ui/Button";
-import { HeroLeadForm } from "@/components/forms/Forms";
-import { site } from "@/lib/site";
+import { site, stats } from "@/lib/site";
 
 const rotating = ["AI Solutions", "Web Platforms", "Mobile Apps", "Smart Automation", "FinTech Systems"];
 const ease = [0.22, 1, 0.36, 1] as const;
+
+/** Abstract night-city skyline drawn with CSS — gives the hero "photo" depth without stock images. */
+function Skyline() {
+  const towers = [42, 66, 50, 88, 58, 96, 44, 72, 38, 84, 62, 70, 46, 90, 54, 78, 40, 64, 52, 86];
+  return (
+    <div aria-hidden className="absolute inset-x-0 bottom-0 flex h-[62%] items-end gap-1.5 px-2 opacity-60 blur-[1.5px]">
+      {towers.map((h, i) => (
+        <div key={i} className="relative flex-1 rounded-t-[3px] bg-gradient-to-t from-ink-950 via-ink-800 to-ink-700/80" style={{ height: `${h}%` }}>
+          <div
+            className="absolute inset-x-[18%] top-[6%] bottom-0 opacity-70"
+            style={{
+              backgroundImage: "radial-gradient(circle, rgba(126,234,255,0.55) 1px, transparent 1.6px)",
+              backgroundSize: "9px 12px",
+            }}
+          />
+        </div>
+      ))}
+    </div>
+  );
+}
 
 export function Hero() {
   const [i, setI] = useState(0);
@@ -18,15 +38,13 @@ export function Hero() {
     return () => clearInterval(t);
   }, []);
 
-  // mouse parallax for glow orbs
   const mx = useMotionValue(0);
   const my = useMotionValue(0);
   const sx = useSpring(mx, { stiffness: 50, damping: 20 });
   const sy = useSpring(my, { stiffness: 50, damping: 20 });
   const ox = useTransform(sx, (v) => v * 40);
-  const oy = useTransform(sy, (v) => v * 40);
-  const ox2 = useTransform(sx, (v) => v * -60);
-  const oy2 = useTransform(sy, (v) => v * -60);
+  const oy = useTransform(sy, (v) => v * 30);
+  const bx = useTransform(sx, (v) => v * -18);
 
   return (
     <section
@@ -36,159 +54,107 @@ export function Hero() {
       }}
       className="relative -mt-[72px] overflow-hidden pt-[72px]"
     >
-      {/* ── layered animated background ── */}
       <div aria-hidden className="absolute inset-0">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(13,58,76,0.9),transparent_70%)]" />
-        <motion.div style={{ x: ox, y: oy }} className="absolute -top-32 -left-32 h-[520px] w-[520px] rounded-full bg-cyan-electric/20 blur-[120px]" />
-        <motion.div style={{ x: ox2, y: oy2 }} className="absolute top-40 -right-40 h-[600px] w-[600px] rounded-full bg-aqua/20 blur-[140px]" />
-        {/* concentric signal arcs (inspired by the reference design) */}
-        <div className="absolute top-1/2 left-[8%] -translate-y-1/2 opacity-40 max-lg:hidden">
-          {[1, 2, 3, 4, 5].map((r) => (
-            <motion.div
-              key={r}
-              className="absolute top-1/2 left-1/2 rounded-full border border-cyan-electric/30"
-              style={{ width: r * 150, height: r * 150, x: "-50%", y: "-50%" }}
-              animate={{ opacity: [0.15, 0.6, 0.15] }}
-              transition={{ duration: 4, repeat: Infinity, delay: r * 0.4 }}
-            />
-          ))}
-        </div>
-        <ParticleField />
-        {/* perspective grid floor */}
-        <div className="absolute inset-x-0 bottom-0 h-[45%] [perspective:600px]">
-          <div className="grid-bg absolute inset-0 origin-bottom [transform:rotateX(62deg)] opacity-70 [mask-image:linear-gradient(to_top,#000_10%,transparent)]" />
-        </div>
-        <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-ink-900 to-transparent" />
+        <motion.div style={{ x: bx }} className="absolute -inset-x-10 inset-y-0">
+          <Skyline />
+        </motion.div>
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_30%,rgba(13,58,76,0.55),rgba(3,16,28,0.92)_70%)]" />
+        <motion.div style={{ x: ox, y: oy }} className="absolute top-10 left-1/2 h-[520px] w-[900px] -translate-x-1/2 rounded-full bg-cyan-electric/15 blur-[130px]" />
+        <ParticleField density={0.8} />
+        <div className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-ink-900 to-transparent" />
       </div>
 
-      <div className="container-x relative grid min-h-[calc(100svh-40px)] items-center gap-12 py-16 lg:grid-cols-[1.15fr_1fr] lg:py-24">
-        <div>
-          <motion.span
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease }}
-            className="eyebrow"
-          >
-            <Sparkles className="h-3.5 w-3.5" /> AI-Driven Technology & Innovation
-          </motion.span>
+      <div className="container-x relative flex min-h-[calc(100svh-40px)] flex-col items-center justify-center pt-16 pb-10 text-center">
+        <motion.span initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease }} className="eyebrow">
+          <Sparkles className="h-3.5 w-3.5" /> AI-driven technology &amp; innovation
+        </motion.span>
 
-          <h1 className="mt-6 font-display text-5xl leading-[1.02] font-bold tracking-tight sm:text-6xl lg:text-7xl xl:text-[5.2rem]">
-            {"Building Tomorrow.".split(" ").map((w, k) => (
-              <motion.span
-                key={k}
-                className="mr-[0.25em] inline-block"
-                initial={{ opacity: 0, y: 50, rotateX: -60 }}
-                animate={{ opacity: 1, y: 0, rotateX: 0 }}
-                transition={{ duration: 0.9, delay: 0.15 + k * 0.12, ease }}
-              >
-                {w}
-              </motion.span>
-            ))}
-            <br />
-            <motion.span
-              className="text-gradient inline-block"
-              initial={{ opacity: 0, y: 50, scale: 0.9 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              transition={{ duration: 1, delay: 0.45, ease }}
-            >
-              Today.
-            </motion.span>
-          </h1>
-
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.8 }}
-            className="mt-6 flex h-9 items-center gap-2 font-display text-lg text-white/90 sm:gap-3 sm:text-2xl"
-          >
-            <span className="text-mist">We engineer</span>
-            <span className="relative inline-flex h-full min-w-[180px] sm:min-w-[240px] items-center overflow-hidden">
-              <AnimatePresence mode="wait">
-                <motion.span
-                  key={rotating[i]}
-                  initial={{ y: "100%", opacity: 0 }}
-                  animate={{ y: "0%", opacity: 1 }}
-                  exit={{ y: "-100%", opacity: 0 }}
-                  transition={{ duration: 0.45, ease }}
-                  className="absolute font-semibold whitespace-nowrap text-cyan-electric"
-                >
-                  {rotating[i]}
-                </motion.span>
-              </AnimatePresence>
-            </span>
-          </motion.div>
-
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.9, ease }}
-            className="mt-5 max-w-xl text-lg leading-relaxed text-mist"
-          >
-            {site.description} Serving ambitious businesses across Pakistan, the UAE, USA, UK and Australia.
-          </motion.p>
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 1.05, ease }}
-            className="mt-9 flex flex-wrap gap-4"
-          >
-            <ButtonLink href="/quote" className="px-7 py-3.5 text-base">
-              Build With AI
-            </ButtonLink>
-            <ButtonLink href="/book-meeting" variant="outline" arrow={false} className="px-7 py-3.5 text-base">
-              <CalendarDays className="mr-1 inline h-4 w-4" /> Book a Meeting
-            </ButtonLink>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 1.3 }}
-            className="mt-10 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm text-mist"
-          >
-            <button
-              onClick={() => window.dispatchEvent(new Event("exo:open-chat"))}
-              className="group flex items-center gap-2.5 rounded-full border border-white/10 bg-white/5 py-1.5 pr-4 pl-1.5 transition hover:border-cyan-electric/50"
-            >
-              <span className="relative grid h-8 w-8 place-items-center rounded-full bg-cyan-electric/15 text-cyan-electric">
-                <span className="absolute inset-0 animate-pulse-ring rounded-full bg-cyan-electric/30" />
-                <Bot className="relative h-4 w-4" />
-              </span>
-              <span>
-                Talk to our <span className="font-semibold text-white group-hover:text-cyan-electric">AI assistant</span>
-              </span>
-            </button>
-            <div className="flex flex-wrap gap-2">
-              {site.markets.map((m) => (
-                <span key={m} className="rounded-full border border-white/10 px-2.5 py-1 text-xs">
-                  {m}
-                </span>
-              ))}
-            </div>
-          </motion.div>
-        </div>
-
-        {/* glass inquiry card */}
         <motion.div
-          initial={{ opacity: 0, y: 40, scale: 0.96 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          transition={{ duration: 1, delay: 0.5, ease }}
-          className="relative"
+          initial={{ opacity: 0, scale: 0.9 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ delay: 0.2 }}
+          className="mt-5 flex flex-wrap items-center justify-center gap-2 text-xs text-mist"
         >
-          <div className="absolute -inset-px rounded-[28px] bg-gradient-to-br from-cyan-electric/60 via-transparent to-aqua/50 opacity-70 blur-[2px]" />
-          <div className="glass-strong relative rounded-[28px] p-6 shadow-[0_40px_100px_-30px_rgba(34,225,255,0.45)] sm:p-8">
-            <div className="mb-6 flex items-start justify-between gap-4">
-              <div>
-                <h2 className="font-display text-2xl font-bold">Start your project</h2>
-                <p className="mt-1 text-sm text-mist">Tell us what you need — we reply within 24 hours.</p>
-              </div>
-              <span className="flex items-center gap-1.5 rounded-full bg-emerald-400/10 px-2.5 py-1 text-[11px] font-semibold text-emerald-300">
-                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" /> Online
-              </span>
+          {site.markets.map((m) => (
+            <span key={m} className="rounded-full border border-white/10 bg-white/5 px-3 py-1 backdrop-blur">
+              {m}
+            </span>
+          ))}
+        </motion.div>
+
+        <h1 className="mt-7 max-w-5xl font-display text-[2.6rem] leading-[1.05] font-bold tracking-tight sm:text-6xl lg:text-7xl">
+          {"Grow your business with".split(" ").map((w, k) => (
+            <motion.span
+              key={k}
+              className="mr-[0.25em] inline-block"
+              initial={{ opacity: 0, y: 50, rotateX: -60 }}
+              animate={{ opacity: 1, y: 0, rotateX: 0 }}
+              transition={{ duration: 0.9, delay: 0.15 + k * 0.08, ease }}
+            >
+              {w}
+            </motion.span>
+          ))}
+          <span className="relative mx-auto block h-[1.15em] overflow-hidden">
+            <AnimatePresence mode="wait">
+              <motion.span
+                key={rotating[i]}
+                initial={{ y: "100%", opacity: 0 }}
+                animate={{ y: "0%", opacity: 1 }}
+                exit={{ y: "-100%", opacity: 0 }}
+                transition={{ duration: 0.5, ease }}
+                className="text-gradient absolute inset-x-0 whitespace-nowrap"
+              >
+                {rotating[i]}
+              </motion.span>
+            </AnimatePresence>
+          </span>
+        </h1>
+
+        <motion.p
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.7, ease }}
+          className="mt-6 max-w-2xl text-lg leading-relaxed text-white/80"
+        >
+          <span className="font-semibold text-white">{site.tagline}</span> {site.description} We partner with ambitious companies
+          across Pakistan, the UAE, USA, UK and Australia.
+        </motion.p>
+
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.85, ease }}
+          className="mt-10 flex flex-wrap justify-center gap-4"
+        >
+          <ButtonLink href="/quote" className="px-8 py-4 text-base">
+            Build With AI
+          </ButtonLink>
+          <ButtonLink href="/quote" variant="outline" className="px-8 py-4 text-base">
+            Get Quote
+          </ButtonLink>
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.9, delay: 1.05, ease }}
+          className="mt-16 grid w-full max-w-5xl grid-cols-2 gap-3 md:grid-cols-4"
+        >
+          {stats.map((s) => (
+            <div key={s.label} className="glass rounded-2xl px-4 py-5 transition hover:-translate-y-1 hover:border-cyan-electric/40">
+              <Counter to={s.value} suffix={s.suffix} className="font-display text-3xl font-bold text-gradient sm:text-4xl" />
+              <p className="mt-1 text-[11px] font-semibold tracking-[0.16em] text-mist uppercase">{s.label}</p>
             </div>
-            <HeroLeadForm />
-          </div>
+          ))}
+        </motion.div>
+
+        <motion.div
+          animate={{ y: [0, 8, 0] }}
+          transition={{ duration: 2, repeat: Infinity }}
+          className="mt-10 hidden h-10 w-6 justify-center rounded-full border-2 border-white/25 pt-2 md:flex"
+          aria-hidden
+        >
+          <span className="h-2 w-1 rounded-full bg-cyan-electric" />
         </motion.div>
       </div>
     </section>
