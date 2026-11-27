@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { motion, useScroll, useTransform, type MotionValue } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
@@ -58,53 +59,23 @@ export function ProjectVisual({ p, variant = 0 }: { p: Project; variant?: number
   );
 }
 
-const deckBg = ["#ffd6c9", "#ffe3d3", "#fbd3d6", "#ffe8cf"];
+/** Per-project colour + app screens (rendered mockups in /public/portfolio). */
+const look: Record<string, { bg: string; screens: [string, string] }> = {
+  "smart-property-suite": { bg: "#ffd3c2", screens: ["/portfolio/p1a.jpg", "/portfolio/p1b.jpg"] },
+  "ai-support-assistant": { bg: "#b9b4ee", screens: ["/portfolio/p2a.jpg", "/portfolio/p2b.jpg"] },
+  "fintech-wallet": { bg: "#bfeedd", screens: ["/portfolio/p3a.jpg", "/portfolio/p3b.jpg"] },
+  "operations-automation": { bg: "#cddfff", screens: ["/portfolio/p4a.jpg", "/portfolio/p4b.jpg"] },
+};
 
-/** Phone mockup with an abstract app screen tinted by the project accent. */
-function Phone({ p, tilt, variant }: { p: Project; tilt: number; variant: number }) {
+function Phone({ src, alt, tilt }: { src: string; alt: string; tilt: number }) {
   return (
     <div
-      className="relative w-[150px] shrink-0 rounded-[30px] border-[5px] border-ink-950 bg-ink-950 p-1 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.6)] sm:w-[180px]"
+      className="relative w-[160px] shrink-0 rounded-[34px] border-[6px] border-[#111] bg-[#111] shadow-[0_30px_60px_-20px_rgba(0,0,0,0.55)] sm:w-[200px]"
       style={{ transform: `rotate(${tilt}deg)` }}
     >
-      <div className="absolute top-2 left-1/2 z-10 h-3.5 w-14 -translate-x-1/2 rounded-full bg-ink-950" />
-      <div className="h-[300px] overflow-hidden rounded-[24px] bg-white sm:h-[360px]">
-        <div className="px-3 pt-7 pb-3" style={{ background: p.accent }}>
-          <p className="text-[9px] font-semibold text-ink-950/70">{p.industry}</p>
-          <p className="font-display text-sm leading-tight font-bold text-ink-950">{p.title.split(" ").slice(0, 2).join(" ")}</p>
-        </div>
-        <div className="space-y-2 p-3">
-          {variant % 2 === 0 ? (
-            <>
-              <div className="rounded-xl bg-ink-900 p-3 text-white">
-                <p className="text-[8px] opacity-70">{p.results[0].label}</p>
-                <p className="font-display text-xl font-bold" style={{ color: p.accent }}>{p.results[0].value}</p>
-                <div className="mt-2 flex h-8 items-end gap-0.5">
-                  {[30, 55, 40, 70, 50, 85, 60].map((h, k) => (
-                    <div key={k} className="flex-1 rounded-sm" style={{ height: `${h}%`, background: p.accent }} />
-                  ))}
-                </div>
-              </div>
-              {p.results.slice(1).map((r) => (
-                <div key={r.label} className="flex items-center justify-between rounded-lg bg-slate-100 px-2.5 py-2">
-                  <span className="text-[8px] text-slate-500">{r.label}</span>
-                  <span className="text-[10px] font-bold text-ink-900">{r.value}</span>
-                </div>
-              ))}
-            </>
-          ) : (
-            <div className="grid grid-cols-2 gap-2">
-              {Array.from({ length: 6 }).map((_, k) => (
-                <div key={k} className="rounded-lg bg-slate-100 p-1.5">
-                  <div className="h-10 rounded-md" style={{ background: k % 2 ? `${p.accent}99` : "#1c1c1f" }} />
-                  <div className="mt-1 h-1.5 w-3/4 rounded bg-slate-300" />
-                  <div className="mt-1 h-1.5 w-1/2 rounded bg-slate-200" />
-                </div>
-              ))}
-            </div>
-          )}
-          <div className="h-7 rounded-lg" style={{ background: p.accent }} />
-        </div>
+      <div className="absolute top-2 left-1/2 z-10 h-4 w-16 -translate-x-1/2 rounded-full bg-[#111]" />
+      <div className="overflow-hidden rounded-[28px]">
+        <Image src={src} alt={alt} width={600} height={1240} sizes="200px" className="h-auto w-full" />
       </div>
     </div>
   );
@@ -116,7 +87,7 @@ function DeckCard({ p, i, total, progress }: { p: Project; i: number; total: num
   return (
     <div className="sticky top-24 flex h-[72vh] items-center justify-center md:h-[76vh]">
       <motion.div
-        style={{ scale, top: `${i * 24}px`, background: deckBg[i % deckBg.length] }}
+        style={{ scale, top: `${i * 24}px`, background: (look[p.slug] ?? look["smart-property-suite"]).bg }}
         className="relative w-full origin-top overflow-hidden rounded-[32px] p-6 text-ink-950 shadow-[0_-20px_60px_-30px_rgba(0,0,0,0.9)] sm:p-12"
       >
         <div className="pointer-events-none absolute -top-24 -right-24 h-80 w-80 rounded-full bg-white/50 blur-3xl" />
@@ -148,9 +119,9 @@ function DeckCard({ p, i, total, progress }: { p: Project; i: number; total: num
             </Link>
           </div>
           <div className="hidden items-center justify-center gap-4 sm:flex">
-            <Phone p={p} tilt={-4} variant={i} />
+            <Phone src={(look[p.slug] ?? look["smart-property-suite"]).screens[0]} alt={`${p.title} app screen`} tilt={-5} />
             <div className="translate-y-8">
-              <Phone p={p} tilt={4} variant={i + 1} />
+              <Phone src={(look[p.slug] ?? look["smart-property-suite"]).screens[1]} alt={`${p.title} detail screen`} tilt={5} />
             </div>
           </div>
         </div>

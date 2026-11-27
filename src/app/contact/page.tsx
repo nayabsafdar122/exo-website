@@ -4,7 +4,7 @@ import { Bot, CalendarDays, Clock, Handshake, Mail, MapPin, Users } from "lucide
 import { PageHero } from "@/components/sections/Shared";
 import { ContactForm } from "@/components/forms/Forms";
 import { Reveal } from "@/components/effects/Reveal";
-import { LinkedInIcon, WhatsAppIcon } from "@/components/ui/icons";
+import { FacebookIcon, InstagramIcon, TikTokIcon, WhatsAppIcon } from "@/components/ui/icons";
 import { SocialLinks } from "@/components/layout/Navbar";
 import { OpenChatButton } from "@/components/chat/OpenChatButton";
 import { site } from "@/lib/site";
@@ -20,7 +20,9 @@ const channels = [
   { Icon: Users, label: "Careers", value: site.emails.careers, href: `mailto:${site.emails.careers}` },
   { Icon: Handshake, label: "Partnerships", value: site.emails.partnerships, href: `mailto:${site.emails.partnerships}` },
   { Icon: WhatsAppIcon, label: "WhatsApp", value: site.whatsapp.display, href: `https://wa.me/${site.whatsapp.link}` },
-  { Icon: LinkedInIcon, label: "LinkedIn", value: "Exor-Innovation", href: site.social.linkedin },
+  { Icon: FacebookIcon, label: "Facebook", value: "Exor-Innovation", href: site.social.facebook },
+  { Icon: InstagramIcon, label: "Instagram", value: "@exorinnovation", href: site.social.instagram },
+  { Icon: TikTokIcon, label: "TikTok", value: "@exorinnovation", href: site.social.tiktok },
 ];
 
 export default function ContactPage() {

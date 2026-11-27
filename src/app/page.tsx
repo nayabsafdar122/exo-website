@@ -2,7 +2,8 @@ import Link from "next/link";
 import { ArrowUpRight, GraduationCap, Rocket, Users } from "lucide-react";
 import { Hero } from "@/components/sections/Hero";
 import { CTASection, PostCard, SmarterBand } from "@/components/sections/Shared";
-import { AboutCollage, AIApproach, BigStats, LeadSection, ServiceColumns, TechLogoWall, WhyUs } from "@/components/sections/HomeBlocks";
+import { WhatWeBuild, StatsPanels } from "@/components/sections/Showcase";
+import { AboutCollage, AIApproach, LeadSection, ServiceColumns, TechLogoWall, WhyUs } from "@/components/sections/HomeBlocks";
 import { TeamShowcase } from "@/components/sections/Team";
 import { BgVideo } from "@/components/effects/BgVideo";
 import { IndustryList } from "@/components/sections/IndustryList";
@@ -39,7 +40,7 @@ export default function Home() {
         </div>
       </section>
 
-      <BigStats />
+      <StatsPanels />
 
       <SmarterBand />
 
@@ -92,12 +93,14 @@ export default function Home() {
         <DeliveryPath />
       </section>
 
+      <WhatWeBuild />
+
       {/* ── Products ── */}
       <section className="container-x py-24">
         <SectionHeading
           eyebrow="Products & Innovation"
-          title="What we"
-          highlight="build"
+          title="Our own"
+          highlight="products"
           text="Beyond client work, our R&D lab builds products that solve real problems for businesses and their customers."
         />
         <Reveal className="mt-14">

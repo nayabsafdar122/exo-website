@@ -69,7 +69,7 @@ const orgJsonLd = {
   email: site.emails.info,
   slogan: site.tagline,
   areaServed: site.markets,
-  sameAs: Object.values(site.social),
+  sameAs: Object.values(site.social).filter(Boolean),
   contactPoint: [
     { "@type": "ContactPoint", contactType: "sales", email: site.emails.info, telephone: site.phone, availableLanguage: ["English", "Urdu"] },
     { "@type": "ContactPoint", contactType: "careers", email: site.emails.careers },

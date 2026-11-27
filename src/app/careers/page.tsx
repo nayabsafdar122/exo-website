@@ -106,9 +106,9 @@ export default function CareersPage() {
             <Megaphone className="h-10 w-10 shrink-0 text-cyan-electric" />
             <div className="flex-1">
               <h3 className="font-display text-xl font-bold">Career announcements</h3>
-              <p className="mt-1 text-sm text-mist">Follow EXO on LinkedIn for new openings, internship intakes and events.</p>
+              <p className="mt-1 text-sm text-mist">Follow EXO on Instagram, Facebook and TikTok for new openings, internship intakes and events.</p>
             </div>
-            <ButtonLink href={site.social.linkedin} external variant="outline">Follow on LinkedIn</ButtonLink>
+            <ButtonLink href={site.social.instagram} external variant="outline">Follow on Instagram</ButtonLink>
           </div>
         </Reveal>
       </section>

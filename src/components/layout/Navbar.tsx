@@ -7,7 +7,7 @@ import { ArrowUpRight, ChevronDown, Mail, Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Logo } from "@/components/ui/Logo";
 import { ButtonLink } from "@/components/ui/Button";
-import { Icon, LinkedInIcon, WhatsAppIcon, XIcon, InstagramIcon, FacebookIcon } from "@/components/ui/icons";
+import { Icon, LinkedInIcon, WhatsAppIcon, InstagramIcon, FacebookIcon, TikTokIcon } from "@/components/ui/icons";
 import { nav, site } from "@/lib/site";
 import { services } from "@/lib/data/services";
 import { cn } from "@/lib/utils";
@@ -41,11 +41,11 @@ export function TopBar() {
 
 export function SocialLinks({ className }: { className?: string }) {
   const items = [
-    { href: site.social.linkedin, Icon: LinkedInIcon, label: "LinkedIn" },
-    { href: site.social.x, Icon: XIcon, label: "X" },
-    { href: site.social.instagram, Icon: InstagramIcon, label: "Instagram" },
     { href: site.social.facebook, Icon: FacebookIcon, label: "Facebook" },
-  ];
+    { href: site.social.instagram, Icon: InstagramIcon, label: "Instagram" },
+    { href: site.social.tiktok, Icon: TikTokIcon, label: "TikTok" },
+    { href: site.social.linkedin, Icon: LinkedInIcon, label: "LinkedIn" },
+  ].filter((i) => i.href);
   return (
     <div className={cn("flex items-center gap-3", className)}>
       {items.map(({ href, Icon: I, label }) => (

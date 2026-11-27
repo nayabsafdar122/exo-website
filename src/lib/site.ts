@@ -36,11 +36,11 @@ export const site = {
   workingHours: "Mon – Fri, 9:00 AM – 6:00 PM (PKT, UTC+5)",
 
   social: {
-    // TODO: real profile URLs
-    linkedin: "https://www.linkedin.com/company/exor-innovation",
-    x: "https://x.com/exorinnovation",
     instagram: "https://www.instagram.com/exorinnovation",
-    facebook: "https://www.facebook.com/exorinnovation",
+    facebook: "https://www.facebook.com/profile.php?id=61597208421746",
+    tiktok: "https://www.tiktok.com/@exorinnovation",
+    // TODO: add the LinkedIn company page when it's ready
+    linkedin: "",
   },
 
   // Optional: paste a Calendly / Cal.com link to embed it on /book-meeting
