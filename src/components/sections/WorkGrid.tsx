@@ -21,14 +21,14 @@ export function WorkGrid({ limit }: { limit?: number }) {
                     <span className="h-2 w-2 rounded-full bg-[#ff5f57]" />
                     <span className="h-2 w-2 rounded-full bg-[#febc2e]" />
                     <span className="h-2 w-2 rounded-full bg-[#28c840]" />
-                    <span className="ml-2 truncate text-[10px] text-white/50">{w.live?.replace("https://", "") ?? "github.com"}</span>
+                    <span className="ml-2 truncate text-[10px] text-white/50">{w.live?.replace("https://", "") ?? (w.demo ? "fde-copilot" : "github.com")}</span>
                   </div>
                   <div className="relative aspect-[16/10] overflow-hidden">
                     <Image src={w.image} alt={w.name} fill sizes="(min-width: 1024px) 30vw, (min-width: 768px) 45vw, 90vw" className="object-cover object-top transition duration-700 group-hover:scale-105" />
                   </div>
                 </div>
                 <span className="absolute top-7 right-7 rounded-full px-3 py-1 text-[11px] font-bold text-white shadow-lg" style={{ background: c }}>
-                  {w.live ? "● Live" : "Open source"}
+                  {w.live ? "● Live" : w.demo ? "▶ Demo video" : "Open source"}
                 </span>
               </div>
               <div className="flex flex-1 flex-col p-6">
@@ -51,6 +51,11 @@ export function WorkGrid({ limit }: { limit?: number }) {
                   {w.live && (
                     <a href={w.live} target="_blank" rel="noopener noreferrer" className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg px-4 py-2.5 text-sm font-semibold text-white transition hover:brightness-110" style={{ background: c }}>
                       Live demo <ArrowUpRight className="h-4 w-4" />
+                    </a>
+                  )}
+                  {w.demo && (
+                    <a href={w.demo} target="_blank" rel="noopener noreferrer" className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg px-4 py-2.5 text-sm font-semibold text-white transition hover:brightness-110" style={{ background: c }}>
+                      ▶ Watch demo
                     </a>
                   )}
                   {w.code && (

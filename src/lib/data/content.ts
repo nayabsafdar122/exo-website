@@ -429,9 +429,20 @@ export type Work = {
   image: string;
   live?: string;
   code?: string;
+  demo?: string;
 };
 
 export const work: Work[] = [
+  {
+    slug: "fde-copilot",
+    name: "FDE Copilot — AI Deployment Blueprints",
+    category: "AI · Claude",
+    summary: "Built for forward deployed engineers: describe a client, their problem and their systems, and Claude turns it into a full AI deployment blueprint in about a minute — the discovery work that normally takes a week.",
+    features: ["Use cases ranked by impact & effort", "Rollout route at true week scale", "Architecture fitted to the client's systems", "Risks, mitigations & ROI — copy as a brief"],
+    stack: ["Claude API", "TypeScript", "Web app"],
+    image: "/work/fde-copilot.jpg",
+    demo: "/videos/fde-demo.mp4",
+  },
   {
     slug: "lumen-store",
     name: "Lumen — Full E-commerce Store",
