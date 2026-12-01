@@ -6,16 +6,38 @@ import { ArrowUpRight, Bot, RotateCcw, Send, Sparkles, X } from "lucide-react";
 import { Fragment, useCallback, useEffect, useRef, useState } from "react";
 import { LogoMark } from "@/components/ui/Logo";
 import { fallbackReply } from "@/lib/chat-engine";
+import { relayLead } from "@/lib/email-relay";
 import { cn } from "@/lib/utils";
 
 type Msg = { role: "user" | "assistant"; content: string };
+
+/** Emails a chatbot lead (contact details + full conversation) to the company inbox. */
+function emailChatLead(history: Msg[]) {
+  const said = history.filter((m) => m.role === "user").map((m) => m.content);
+  const all = said.join("\n");
+  const email = all.match(/[\w.+-]+@[\w-]+\.[\w.]+/g)?.pop() ?? "";
+  const phone = all.match(/\+?\d[\d\s-]{8,}\d/g)?.pop() ?? "";
+  const name =
+    all.match(/\b(?:my name is|name:|i am|i'm|this is)\s+([A-Za-z][A-Za-z'-]+(?:\s[A-Z][A-Za-z'-]+)?)/i)?.[1] ?? "";
+  const transcript = history
+    .filter((m) => m.content && m !== greeting)
+    .map((m) => `${m.role === "user" ? "Visitor" : "EXO Assistant"}: ${m.content.replace(/\[\[[^\]]+\]\]/g, "").trim()}`)
+    .join("\n\n");
+  void relayLead("chat", {
+    name,
+    email,
+    phone,
+    request: said.filter((t) => t.length > 12).slice(0, 4).join(" / "),
+    conversation: transcript.slice(-6000),
+  });
+}
 
 const greeting: Msg = {
   role: "assistant",
   content:
     "Hi there! 👋 I'm **EXO Assistant**. Ask me anything about our AI, web, mobile and automation services — or I can help you get a quote or book a meeting.",
 };
-const quick = ["What services do you offer?", "How much does a website cost?", "Book a meeting", "Do you offer internships?"];
+const quick = ["I want to get something built", "What services do you offer?", "How much does a website cost?", "Book a meeting"];
 const KEY = "exo-chat-v1";
 
 /** Renders bold, bullets and [[/path|Label]] action chips. */
@@ -128,6 +150,7 @@ export function ChatWidget() {
         body: JSON.stringify({ messages: next.slice(1).slice(-20) }),
       });
       if (!res.ok || !res.body) throw new Error();
+      if (res.headers.get("X-Exo-Lead") === "captured") emailChatLead(next);
       const reader = res.body.getReader();
       const dec = new TextDecoder();
       let acc = "";

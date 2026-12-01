@@ -8,6 +8,7 @@ const labels: Record<string, string> = {
   meeting: "New meeting booking",
   application: "New job / internship application",
   newsletter: "New newsletter subscriber",
+  chat: "New chatbot lead",
 };
 
 function esc(s: string) {
@@ -17,10 +18,12 @@ function esc(s: string) {
 /**
  * Sends an email notification via Resend (https://resend.com) when RESEND_API_KEY is set.
  * NOTIFY_EMAIL controls the recipient; applications go to the careers inbox by default.
+ * Returns true when the email was accepted, so the browser-side relay (src/lib/email-relay.ts)
+ * doesn't send a duplicate. Without RESEND_API_KEY it returns false and the relay takes over.
  */
-export async function notify(s: Submission) {
+export async function notify(s: Submission): Promise<boolean> {
   const key = process.env.RESEND_API_KEY;
-  if (!key) return;
+  if (!key) return false;
   const to =
     s.type === "application"
       ? process.env.CAREERS_NOTIFY_EMAIL || site.emails.careers
@@ -37,7 +40,7 @@ export async function notify(s: Submission) {
     s.files.length ? `<p>Files: ${s.files.map((f) => esc(f.name)).join(", ")} (view in admin dashboard)</p>` : ""
   }</div>`;
   try {
-    await fetch("https://api.resend.com/emails", {
+    const res = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
       body: JSON.stringify({
@@ -48,7 +51,10 @@ export async function notify(s: Submission) {
         html,
       }),
     });
+    if (!res.ok) console.error("Email notification failed", res.status, await res.text());
+    return res.ok;
   } catch (e) {
     console.error("Email notification failed", e);
+    return false;
   }
 }

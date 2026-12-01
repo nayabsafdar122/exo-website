@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { saveSubmission, uploadFile, type SubmissionType } from "@/lib/server/store";
+import { saveSubmission, uploadFile, type Submission, type SubmissionType } from "@/lib/server/store";
 import { notify } from "@/lib/server/notify";
 import { clientIp, rateLimit } from "@/lib/server/security";
 
@@ -57,23 +57,25 @@ export async function POST(req: Request) {
     return Response.json({ error: "Please attach your CV." }, { status: 422 });
   }
 
+  const data = parsed.data as Record<string, string>;
+  const { name: n, email: e, ...rest } = data;
+  const base = {
+    type,
+    name: n ?? null,
+    email: e ?? null,
+    data: Object.fromEntries(Object.entries(rest).filter(([, v]) => v)),
+  };
+  let row: Submission;
   try {
     const stored = await Promise.all(
       files.map(async (f) => ({ name: f.name, size: f.size, path: await uploadFile(f, type) })),
     );
-    const data = parsed.data as Record<string, string>;
-    const { name: n, email: e, ...rest } = data;
-    const row = await saveSubmission({
-      type,
-      name: n ?? null,
-      email: e ?? null,
-      data: Object.fromEntries(Object.entries(rest).filter(([, v]) => v)),
-      files: stored,
-    });
-    await notify(row);
-    return Response.json({ ok: true, id: row.id });
+    row = await saveSubmission({ ...base, files: stored });
   } catch (err) {
-    console.error("Submission failed", err);
-    return Response.json({ error: "We couldn't save your submission. Please email us directly." }, { status: 500 });
+    // Storage problems must never lose a lead: keep going so it is still emailed.
+    console.error("Submission storage failed", err);
+    row = { ...base, id: crypto.randomUUID(), created_at: new Date().toISOString(), status: "new", files: files.map((f) => ({ name: f.name, size: f.size })) };
   }
+  const emailed = await notify(row);
+  return Response.json({ ok: true, id: row.id, emailed });
 }

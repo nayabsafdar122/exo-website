@@ -259,16 +259,18 @@ export const techStack = [
 ];
 
 /* ───────────────────────── Team ───────────────────────── */
-export type TeamMember = { name: string; role: string; bio: string; photo: string; linkedin: string; featured?: boolean };
+export type TeamMember = { name: string; role: string; bio: string; photo: string; linkedin: string; featured?: boolean; lead?: boolean };
 
 /** Add each person's name when available — cards show the role until then. */
 export const team: TeamMember[] = [
   { name: "", role: "Chief Executive Officer (CEO)", bio: "Leads EXO's vision, strategy, partnerships and global growth.", photo: "/team/ceo.jpg", linkedin: "#", featured: true },
   { name: "", role: "Co-Founder", bio: "Co-founded EXO and drives operations, delivery and client success.", photo: "/team/cofounder.jpg", linkedin: "#", featured: true },
-  { name: "", role: "Team Member", bio: "Part of the EXO team building intelligent products.", photo: "/team/member-1.jpg", linkedin: "#" },
+  { name: "", role: "Team Lead & HR", bio: "Leads the delivery team and looks after hiring, people and culture at EXO.", photo: "/team/team-lead.jpg", linkedin: "#", lead: true },
   { name: "", role: "Team Member", bio: "Part of the EXO team building intelligent products.", photo: "/team/member-3.jpg", linkedin: "#" },
   { name: "", role: "Team Member", bio: "Part of the EXO team building intelligent products.", photo: "/team/member-4.jpg", linkedin: "#" },
   { name: "Nayab Safdar", role: "AI/ML Expert", bio: "AI/ML expert focused on AI security and fintech security.", photo: "/team/nayab.jpg", linkedin: "#" },
+  { name: "", role: "Team Member", bio: "Part of the EXO team building intelligent products.", photo: "/team/member-5.jpg", linkedin: "#" },
+  { name: "", role: "Team Member", bio: "Part of the EXO team building intelligent products.", photo: "/team/member-6.jpg", linkedin: "#" },
 ];
 
 /* ───────────────────────── Values ───────────────────────── */

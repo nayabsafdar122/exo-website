@@ -47,23 +47,37 @@ export function TeamShowcase({ heading = true }: { heading?: boolean }) {
           </Reveal>
         ))}
       </div>
-      <Stagger className="mt-6 grid grid-cols-2 gap-5 lg:grid-cols-4">
+      <Stagger className="mt-6 flex flex-wrap justify-center gap-4 sm:gap-5">
         {members.map((m, k) => (
-          <StaggerItem key={m.photo}>
-            <div className="group relative overflow-hidden rounded-2xl border border-white/10 bg-ink-800">
+          <StaggerItem
+            key={m.photo}
+            className="w-[calc(50%-0.5rem)] sm:w-[calc(33.333%-0.84rem)] lg:w-[calc(25%-0.94rem)]"
+          >
+            <div
+              className={`group relative h-full overflow-hidden rounded-2xl border bg-ink-800 ${
+                m.lead ? "border-cyan-electric/60 shadow-[0_0_40px_-12px_rgba(229,36,47,0.6)]" : "border-white/10"
+              }`}
+            >
               <div className="relative aspect-[3/3.6] overflow-hidden">
                 <Image
                   src={m.photo}
-                  alt={m.name || `EXO team member ${k + 1}`}
+                  alt={m.name || `EXO ${m.role} ${k + 1}`}
                   fill
-                  sizes="(min-width: 1024px) 22vw, 45vw"
-                  className="object-cover object-top grayscale transition duration-700 group-hover:scale-105 group-hover:grayscale-0"
+                  sizes="(min-width: 1024px) 22vw, (min-width: 640px) 31vw, 48vw"
+                  className={`object-cover object-top transition duration-700 group-hover:scale-105 ${
+                    m.lead ? "" : "grayscale group-hover:grayscale-0"
+                  }`}
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-transparent" />
+                {m.lead && (
+                  <div className="btn-grad absolute top-3 left-3 rounded-md px-2.5 py-1 text-[10px] font-bold tracking-wider text-white uppercase sm:text-xs">
+                    Team Lead
+                  </div>
+                )}
               </div>
-              <div className="absolute inset-x-0 bottom-0 p-4">
+              <div className="absolute inset-x-0 bottom-0 p-3 sm:p-4">
                 {m.name && <p className="font-display font-semibold">{m.name}</p>}
-                <p className="text-sm text-cyan-soft">{m.role}</p>
+                <p className={m.lead ? "text-sm font-semibold text-white" : "text-sm text-cyan-soft"}>{m.role}</p>
               </div>
             </div>
           </StaggerItem>

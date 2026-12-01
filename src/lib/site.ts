@@ -14,7 +14,7 @@ export const site = {
     "Empowering businesses through intelligent technology, innovative products and digital transformation.",
   brandStatement: "EXO — Building Intelligent Solutions, Creating Future Possibilities.",
 
-  // TODO: replace with the registered domain
+  // Live domain (exorinnovation.com, connected via Vercel)
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://exorinnovation.com",
 
   emails: {
@@ -24,9 +24,9 @@ export const site = {
     partnerships: "partnerships@exorinnovation.com",
   },
 
-  // TODO: real WhatsApp number in international format, digits only for the link
-  whatsapp: { display: "+92 300 0000000", link: "923000000000" },
-  phone: "+92 300 0000000",
+  // WhatsApp: display text + digits-only international number for wa.me links
+  whatsapp: { display: "+92 341 5781817", link: "923415781817" },
+  phone: "+92 341 5781817",
 
   // TODO: office address when available (set to null to hide)
   address: null as string | null,

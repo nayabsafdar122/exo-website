@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { relayLead, splitFormData } from "@/lib/email-relay";
 
 export type SubmitState = "idle" | "loading" | "success" | "error";
 
@@ -25,6 +26,11 @@ export function useSubmit(type: string) {
       const res = await fetch("/api/submit", { method: "POST", body: fd });
       const json = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(json.error || "Something went wrong. Please try again.");
+      // Email the lead to the company inbox unless the server already did it
+      if (!json.emailed) {
+        const { fields, files } = splitFormData(fd);
+        void relayLead(type, fields, files);
+      }
       setState("success");
       return true;
     } catch (e) {

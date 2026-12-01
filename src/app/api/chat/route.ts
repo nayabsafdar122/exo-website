@@ -28,11 +28,11 @@ function streamText(text: string) {
   });
 }
 
-const headers = { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" };
+const baseHeaders = { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" };
 
 export async function POST(req: Request) {
   if (!rateLimit(`chat:${clientIp(req)}`, 40, 10 * 60 * 1000)) {
-    return new Response(streamText("You're sending messages quickly — please wait a moment and try again."), { headers });
+    return new Response(streamText("You're sending messages quickly — please wait a moment and try again."), { headers: baseHeaders });
   }
   const parsed = body.safeParse(await req.json().catch(() => ({})));
   if (!parsed.success) return Response.json({ error: "Invalid request" }, { status: 400 });
@@ -43,7 +43,10 @@ export async function POST(req: Request) {
   // Automation: capture leads that share contact details in chat
   const email = last.match(/[\w.+-]+@[\w-]+\.[\w.]+/)?.[0];
   const phone = last.match(/\+?\d[\d\s-]{8,}\d/)?.[0];
+  // Tells the browser whether this lead still needs emailing (see src/lib/email-relay.ts)
+  let lead: "none" | "captured" | "emailed" = "none";
   if (email || phone) {
+    lead = "captured";
     try {
       const row = await saveSubmission({
         type: "chat",
@@ -52,12 +55,13 @@ export async function POST(req: Request) {
         data: { phone: phone ?? "", transcript: messages.map((m) => `${m.role === "user" ? "Visitor" : "EXO"}: ${m.content}`).join("\n").slice(-4000) },
         files: [],
       });
-      await notify(row);
+      if (await notify(row)) lead = "emailed";
     } catch (e) {
       console.error("chat lead save failed", e);
     }
   }
 
+  const headers = { ...baseHeaders, "X-Exo-Lead": lead };
   const key = process.env.ANTHROPIC_API_KEY;
   if (!key) return new Response(streamText(fallbackReply(last)), { headers });
 

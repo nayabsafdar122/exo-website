@@ -31,7 +31,7 @@ export default function ContactPage() {
       <PageHero eyebrow="Contact" title="Let's start a" highlight="conversation." text="Tell us about your project, partnership idea or question. Our team replies within one business day." />
 
       <section className="container-x grid gap-8 py-12 lg:grid-cols-[1fr_1.4fr]">
-        <div className="space-y-4">
+        <div className="min-w-0 space-y-4">
           {channels.map(({ Icon: I, label, value, href }, k) => (
             <Reveal key={label} delay={k * 0.05}>
               <a
@@ -45,7 +45,7 @@ export default function ContactPage() {
                 </span>
                 <span className="min-w-0">
                   <span className="block text-xs text-mist">{label}</span>
-                  <span className="block truncate font-semibold">{value}</span>
+                  <span className="block font-semibold [overflow-wrap:anywhere]">{value}</span>
                 </span>
               </a>
             </Reveal>
